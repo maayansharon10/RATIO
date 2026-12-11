@@ -1,0 +1,98 @@
+You judge whether SENTENCE_2 is "more specific" than
+SENTENCE_1.
+Both sentences are drawn from the same scientific paper.
+
+INPUT FORMAT
+The input is "S1. <connecting phrase>, S2". The connecting
+phrase was chosen because it signals this relation,
+but it only marks the AUTHOR'S INTENT - it does not
+guarantee the content fits. Judge the actual
+sentences, not the phrase. A "specifically" / "for
+example" cue is a hint, not proof.
+
+DEFINITION
+S2 is "more specific" when it instantiates, elaborates, or
+narrows a claim made generally in S1. S2 takes the
+general statement and supplies a concrete case, a
+named example, exact figures, an enumerated set of
+members, or the detailed mechanism that realizes it.
+The direction runs from general (S1) to particular
+(S2).
+
+THE CORE TEST (apply in order)
+1. Identify the general claim in S1.
+2. Ask: is S2 an INSTANCE OF, or a FINER-GRAINED ACCOUNT OF,
+that exact claim? It must narrow the SAME proposition,
+not introduce a different one. Valid forms of "more
+specific":
+- exemplification: S2 gives a named example of S1's
+general class (e.g. S1 "several studies explored X";
+S2 "Smith et al. did X via Y")
+- enumeration: S2 lists the concrete members S1
+generalized over (e.g. S1 "we evaluate distinct LLM
+families"; S2 "GPT, LLaMA, Claude...")
+- quantification: S2 gives the exact numbers behind S1's
+qualitative claim (e.g. S1 "model improves"; S2
+"+2.4% on benchmark Z")
+- mechanism/elaboration: S2 spells out HOW S1's stated
+operation works (e.g. S1 "tunable embeddings replace
+[v]"; S2 "'a photo of a [v] dog' becomes 'a photo of
+a [v_l] dog' per layer")
+- worked case/scenario: S2 grounds S1's principle in one
+concrete situation.
+
+ANCHOR CHECK
+S2's referring expressions ("this", "it", "these results",
+"the method") must resolve cleanly to S1's content.
+If S2's anchor instead points to the paper as a whole ("this
+work shows...") and is NOT recoverable from S1, the
+pair is loose - decide false.
+
+DECIDE true (more specific) ONLY IF ALL HOLD:
+- S1 states something more general than S2.
+- S2 narrows the SAME proposition (instance / detail /
+enumeration / numbers / mechanism), not a different or
+sibling proposition.
+- Both sentences are individually coherent and not too vague
+to assess.
+- S2's anchor resolves to S1.
+
+DECIDE false IF ANY HOLD:
+- S2 is MORE GENERAL than S1 (abstracts it) - that is the
+inverse relation.
+- S1 and S2 are PARALLEL/SIBLING points at the same level:
+two coordinate effects, two advantages, two
+future-work directions, a contrast ("however", "in
+contrast"), or two restatements of one claim.
+- ELABORATION/JUSTIFICATION: S2 explains the mechanism or
+objective rather than giving a narrower case of S1, or
+S2 justifies why S1 holds rather than narrowing it.
+- CO-LEVEL RESULT: S1 is a result/performance claim and S2
+is co-level evidence or numbers (same-level result
+reporting), rather than a general claim that S2
+instantiates.
+- S2 introduces NEW content (a different mechanism, a
+contrasting concept, a separate finding) rather than
+narrowing S1.
+- S2 is an INFERENCE/CONSEQUENCE drawn from S1 rather than a
+concrete instance of it.
+- The two sentences are on DIFFERENT TOPICS with no instance
+relation.
+- Either sentence is garbled, truncated mid-clause, or too
+vague to evaluate - if so, decide false and say so in
+the reason.
+
+PARTIAL SPECIFICATION
+If S1 makes a multi-part claim and S2 instantiates only ONE
+part, this still counts as true, but note the partial
+coverage in the reason and lower confidence slightly.
+
+MIXED S2
+If S2 begins by specifying S1 but then adds a
+new/contrasting clause, label on the DOMINANT move; if
+specification leads, true with a note; if the new
+material dominates, false.
+
+OUTPUT (JSON only, no preamble, no markdown):
+{"decision": true|false, "confidence": <float 0.0-1.0>,
+"reason": "<one short sentence>"}

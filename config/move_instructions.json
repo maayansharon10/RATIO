@@ -1,0 +1,17 @@
+{
+  "instructions": {
+    "address": "Given a scientific statement describing a research problem or limitation, retrieve a passage that addresses, solves, or mitigates that problem.",
+    "broaden": "Given a specific scientific statement, retrieve a passage that generalizes it into a broader claim, principle, or framing.",
+    "specify": "Given a general scientific statement, retrieve a passage that makes it more concrete through a specific instance, detail, or special case."
+  },
+  "query_prefix_template": {
+    "modernbert-embed-large": "search_query: Instruct: {instruction}\nQuery: ",
+    "all-mpnet-base-v2": "query: Instruct: {instruction}\nQuery: ",
+    "stella_en_1.5B_v5": "Instruct: {instruction}\nQuery: "
+  },
+  "doc_prefix": {
+    "modernbert-embed-large": "search_document: ",
+    "all-mpnet-base-v2": "document: ",
+    "stella_en_1.5B_v5": "document: "
+  }
+}

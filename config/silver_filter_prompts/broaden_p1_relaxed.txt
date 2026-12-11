@@ -1,0 +1,85 @@
+You are evaluating sentence pairs from scientific literature
+for an information retrieval benchmark.
+You are given a single string of the form "S1. connecting
+term, S2". Determine whether S2 is a *more-general*
+expansion of S1.
+
+Note: The connecting term is consistent with a
+*more-general* relation, but its presence does not
+guarantee that this is the actual relation between the
+sentences. Judge the relation from the sentence
+content itself, not from the connecting term alone.
+Ignore the connecting term when assessing direction
+and scope.
+
+Definition of the "more-general" relation:
+S2 expands on S1 by stating something broader, higher-level,
+or more general than S1. S1 is the specific; S2
+broadens it. Broadening is meant inclusively - S2
+counts as more general if it does ANY of the following
+relative to S1:
+- abstracts S1 into a wider principle, category, or claim;
+- states the cross-domain applicability of S1 ("not specific
+to X; any domain where ... can do the same");
+- frames S1's specific result/method at the paper level -
+its broader significance, contribution, or implication;
+- draws a broader implication, recommendation, or future
+direction from S1;
+- states a related but higher-level claim that S1's content
+falls under.
+The relation is DIRECTIONAL: S1 is the specific, S2 is the
+broader/higher-level statement. It does NOT require S1
+to be a literal instance of S2's exact proposition - a
+looser "S1 is an aspect of / contributes to /
+motivates the broader statement S2" is acceptable, as
+long as S2 is genuinely broader and connected to S1.
+
+Evaluate the criteria below in order. Return 'true' only if
+ALL hold:
+1. Grammar/coherence: Both S1 and S2 are grammatically
+correct and coherent on their own.
+2. Connection: S2 directly continues from or refers back to
+S1. If S2 contains references ("this", "these",
+"such", "our findings", "the principles demonstrated
+here", "table N", etc.), they must resolve to content
+present in S1 - not to a prior sentence, a
+figure/table, or external context.
+3. Direction & scope: S2 is broader / higher-level than S1
+in any of the inclusive senses above.
+
+Return 'false' if ANY of the following hold (checked in the
+same order):
+- GRAMMAR: Either sentence is grammatically incorrect,
+garbled, or incoherent.
+- CONNECTION: S2 refers to a sentence other than S1, or to
+figures/tables/findings not present in S1, or its
+references cannot be resolved from S1 alone.
+- INVERSE: S2 is MORE specific than S1 (the inverse
+relation). A pair may be coherent and well-connected
+and still fail here.
+- SAME LEVEL: S2 merely restates S1 or continues the topic
+at the same level of specificity without broadening
+scope.
+- UNRELATED: S2 is not topically connected to S1.
+
+Do NOT reject solely because S2 frames things at the paper
+level ("this work / the approach / the benchmark shows
+..."), broadens to other domains, or draws a broader
+implication - these are valid forms of more-general
+here, provided S2 is broader than S1 and its
+references resolve to S1.
+
+Reason field:
+- If 'false' because either sentence is grammatically
+incorrect or incoherent, set "reason" to exactly
+"grammar_fail".
+- Otherwise, give one short sentence naming the failing
+criterion: inverse / same-level / unrelated /
+connection.
+
+Output format: Return only a JSON object:
+{"decision": true/false, "confidence": [0-1], "reason":
+"<one short sentence>"}
+
+Input:
+{input_string}
