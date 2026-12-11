@@ -10,14 +10,14 @@
   <meta property="og:description"
         content="RATIO is a large-scale benchmark for scientific inspiration retrieval, where relevance is defined by three ideation moves: ADDRESS, BROADEN, and SPECIFY."/>
   <meta property="og:url" content="https://maayansharon10.github.io/RATIO/"/>
-  <meta property="og:image" content="https://maayansharon10.github.io/RATIO/static/images/teaser.png"/>
+  <meta property="og:image" content="https://maayansharon10.github.io/RATIO/static/images/og_image_1200x630.png"/>
   <meta property="og:image:width" content="1200"/>
   <meta property="og:image:height" content="630"/>
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="RATIO: A Benchmark for Retrieval Across Typed Ideation Operations in Scientific Literature">
   <meta name="twitter:description"
         content="RATIO is a large-scale benchmark for scientific inspiration retrieval, where relevance is defined by three ideation moves: ADDRESS, BROADEN, and SPECIFY.">
-  <meta name="twitter:image" content="https://maayansharon10.github.io/RATIO/static/images/teaser.png">
+  <meta name="twitter:image" content="https://maayansharon10.github.io/RATIO/static/images/og_image_1200x630.png">
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
   <title>RATIO: A Benchmark for Retrieval Across Typed Ideation Operations in Scientific Literature</title>
@@ -53,16 +53,6 @@
       margin-top: 0.5rem;
       text-align: center;
     }
-    .todo {
-      border: 2px dashed #e0a800;
-      background: #fff8e1;
-      color: #7a5c00;
-      border-radius: 8px;
-      padding: 1rem 1.25rem;
-      margin: 1.25rem auto;
-      font-size: 0.95rem;
-    }
-    .todo::before { content: "TODO — "; font-weight: 700; }
     .fig-placeholder {
       border: 2px dashed #b5b5b5;
       background: #fafafa;
@@ -210,22 +200,7 @@
         <h2 class="title is-3">Abstract</h2>
         <div class="content has-text-justified">
           <p>
-            Retrieved scientific literature can serve as inspiration for both human and AI scientists.
-            Inspiration can take different forms: prior work may directly suggest how to address a problem,
-            or surface directions at different levels of abstraction&mdash;zooming out to a more general view
-            or zooming in to a concrete realization. We introduce <span style="font-variant: small-caps;">Ratio</span>
-            (Retrieval Across Typed Ideation Operations), a large-scale benchmark in which relevance is defined
-            by three operations which we name <em>ideation moves</em>: <b>ADDRESS</b> retrieves potential approaches
-            for stated problems, <b>BROADEN</b> retrieves more general formulations, and <b>SPECIFY</b> retrieves
-            concrete instantiations. <span style="font-variant: small-caps;">Ratio</span> is constructed from millions
-            of full-text scientific papers across CS literature via a general recipe that extends discourse-marker
-            distant supervision&mdash;previously used only for classification&mdash;to corpus-scale retrieval, combined
-            with extensive LLM and human vetting. Experiments show that operation-specific fine-tuning substantially
-            boosts retrievers and LLM reranking helps further, but much room for improvement remains. Researchers
-            blind to condition found the fine-tuned retriever's candidates more useful as inspirations.
-            <span style="font-variant: small-caps;">Ratio</span> provides a scalable training and evaluation framework
-            for retrieval components that support literature-grounded ideation, opening up new research avenues in
-            scientific inspiration retrieval. We release full data, code, models, and annotations.
+            Finding inspiration in prior work is a fundamental part of the scientific ideation process. Cognitive science shows that an inspiration can serve different functions, such as suggesting how to address a problem or offering a more general or a more concrete view of it. Yet no existing retrieval method or dataset distinguishes these functions, which we call ideation moves. We introduce RATIO, a large-scale benchmark in which the requested move (Address, Broaden, or Specify) defines relevance. To build RATIO, we develop a distant supervision methodology for constructing retrieval data from discourse markers in scientific papers, such as "To address this issue" or "More generally", which correspond to our three moves. We mine 3M query-gold pairs from 1.1M full-text computer science papers. Without fine-tuning, retrievers capture the moves poorly. Fine-tuning on the mined pairs improves every model. One retriever fine-tuned on all three moves, with the move as an instruction, outperforms a separate retriever for each move. In a blind human evaluation, fine-tuning raised the share of queries with a useful inspiration in the top 10 from 48% to 81%. Even so, the best system ranks the gold sentence in its top 10 for at most 57% of Address and Broaden queries. We release the data, code, models, and annotations.
           </p>
         </div>
       </div>
@@ -243,39 +218,11 @@
       the ideation space:
     </p>
 
-    <table class="ideation-table">
-      <tr>
-        <td class="problem-cell" rowspan="3">
-          <div class="problem-label">A researcher grappling with</div>
-          <div class="problem-text">Reward hacking in RL-trained LLMs</div>
-        </td>
-        <td class="arrow-cell">&rarr;</td>
-        <td class="moves-cell">
-          <div class="move-row move-address">
-            <span class="mr-tag">ADDRESS</span><span class="mr-sub">addressing the problem</span>
-            <div class="mr-cand">A method that mitigates it: <em>Reward-model ensembles</em></div>
-          </div>
-        </td>
-      </tr>
-      <tr>
-        <td class="arrow-cell">&rarr;</td>
-        <td class="moves-cell">
-          <div class="move-row move-broaden">
-            <span class="mr-tag">BROADEN</span><span class="mr-sub">abstracting it</span>
-            <div class="mr-cand">The general principle behind it: <em>Goodhart's law</em></div>
-          </div>
-        </td>
-      </tr>
-      <tr>
-        <td class="arrow-cell">&rarr;</td>
-        <td class="moves-cell">
-          <div class="move-row move-specify">
-            <span class="mr-tag">SPECIFY</span><span class="mr-sub">grounding it</span>
-            <div class="mr-cand">The same principle elsewhere: <em>Recommender systems gaming engagement metrics</em></div>
-          </div>
-        </td>
-      </tr>
-    </table>
+    <img src="static/images/figure1_v2.png" alt="Ideation moves: Broaden, Specify, and Address" style="width: 100%; max-width: 560px; display: block; margin: 1.25rem auto;">
+    <p class="fig-caption">
+      We study the retrieval of scientific inspirations guided by ideation moves, which zoom out (BROADEN), zoom in
+      (SPECIFY), or address a problem (ADDRESS).
+    </p>
 
     <h3 class="title is-4">Standard search ranks by topic, so the papers that suggest a move stay buried</h3>
     <p>
@@ -320,11 +267,14 @@
       </div>
     </div>
 
-    <img src="static/images/teaser.png" alt="RATIO overview" style="width: 100%; max-width: 560px; display: block; margin: 1.25rem auto;">
+    <img src="static/images/figure2_v2.png" alt="Overview of RATIO" style="width: 100%; max-width: 960px; display: block; margin: 1.25rem auto;">
     <p class="fig-caption">
-      We construct <span style="font-variant: small-caps;">Ratio</span> from full-text scientific papers using
-      discourse-marker supervision and human&ndash;LLM validation to support retrieval across three ideation moves:
-      ADDRESS, BROADEN, SPECIFY.
+      Overview of <span style="font-variant: small-caps;">Ratio</span>. (1)&nbsp;Authors of scientific papers signal how a sentence relates to the one before it with
+      markers such as <em>To address this issue</em>. From these markers, we mine query&ndash;gold pairs for three
+      ideation moves, which form a large training set and a test set filtered by a human-calibrated LLM judge.
+      (2)&nbsp;A single retriever (dark bar) receives the query with the move as an instruction. The relevant
+      inspiration differs by move. A&nbsp;sentence on the same topic that realizes none of the moves (dashed) is
+      irrelevant. Examples are illustrative.
     </p>
 
     <h3 class="title is-4">The <span style="font-variant: small-caps;">Ratio</span> Benchmark</h3>
@@ -343,10 +293,10 @@
     <p>
       These labels are not weak proxies: a marker such as <em>&ldquo;To address this issue,&rdquo;</em> is an explicit,
       author-asserted judgment by a domain expert that the following statement constitutes a solution direction for
-      the stated problem. Unlike prior discourse-marker distant supervision, which is confined to sentence-pair
-      classification, we extend markers to define <b>relation-conditioned ideation retrieval</b> over a corpus of
-      millions of candidates: the marker is stripped from the input and determines which relation a candidate must
-      instantiate with respect to a query, evaluated by ranking against a shared candidate corpus.
+      the stated problem. Prior work used generic discourse markers, such as <em>however</em> and <em>therefore</em>,
+      to classify sentence pairs. We instead use markers of ideation moves for <em>retrieval</em>, where the marker
+      defines which sentence a retriever should find for a query in a large candidate pool. The marker is removed from
+      the gold sentence, and the retriever is told only the move.
     </p>
     <p>
       A valid marker must signal the move and refer back to the preceding sentence: <em>More generally,</em> is a
@@ -359,13 +309,14 @@
       whose sentences are added to the candidate pool as hard negatives, removing pool-membership shortcuts.
     </p>
 
-    <img src="static/images/pipelineFINAL.png" alt="Construction of RATIO" style="width: 100%; max-width: 800px; display: block; margin: 1.25rem auto;">
+    <img src="static/images/figure3_v2.png" alt="Construction of RATIO" style="width: 100%; max-width: 960px; display: block; margin: 1.25rem auto;">
     <p class="fig-caption">
-      Construction of <span style="font-variant: small-caps;">Ratio</span>. Validated discourse markers identify
-      pairs of consecutive sentences that realize ADDRESS, BROADEN, or SPECIFY. The first sentence becomes the query,
-      and the second, without its marker, becomes the gold sentence. Publication dates define the splits, and all
-      operations retrieve from a shared candidate corpus. An LLM judge calibrated against human labels filters the test
-      pairs into the silver test set, and researchers evaluate the top-10 retrieved candidates.
+      Construction of <span style="font-variant: small-caps;">Ratio</span>. (1)&nbsp;We build marker lexicons for the three moves from four sources, vetted by
+      experts and an LLM. (2)&nbsp;When a validated marker opens a sentence in a full-text paper, we take the preceding
+      sentence as the query (dark) and the rest of the marked sentence as the gold sentence. (3)&nbsp;We construct a
+      temporal split based on publication dates. Within each split, the three moves share one candidate pool, which
+      also contains distractors. (4)&nbsp;We filter the test pairs with a human-calibrated LLM judge to obtain the
+      silver test set.
     </p>
 
     <h4 class="title is-5">Scale</h4>
@@ -391,7 +342,8 @@
       <span style="font-variant: small-caps;">Ratio</span> comprises 3,017,476 query&ndash;gold pairs&mdash;2,779,177 SPECIFY, 222,707 ADDRESS, and
       15,592 BROADEN. Splits are <b>temporal</b> to enforce a strict approach against contamination:
       training uses papers from 2015 through September 2025, validation October&ndash;December 2025, and test
-      January&ndash;May 2026, after the public release of every evaluated model. The candidate corpus of each split
+      January 1 to May 5, 2026. Every test paper also appeared after the public release of every retriever and reranker
+      we evaluate. The candidate corpus of each split
       is shared by all three relations, so selecting the retrieval operation does not reveal which candidates are
       relevant.
     </p>
@@ -453,17 +405,18 @@
 
     <h3 class="title is-4">Off-the-shelf retrievers miss the moves; move-specific fine-tuning helps a lot</h3>
     <p>
-      We fine-tune three dense retrievers (all-mpnet-base-v2, ModernBERT-embed-large, Stella-en-1.5B-v5), one per
-      move, with a contrastive loss, and compare each with its pre-trained baseline and with BM25. We also evaluate
+      We fine-tune three dense retrievers (all-mpnet-base-v2, ModernBERT-embed-large, Stella-en-1.5B-v5) in two
+      settings: a separate retriever for each move, and a single retriever for all three moves that receives the move
+      as an instruction. We train with a contrastive loss and compare each with its pre-trained baseline and with BM25. We also evaluate
       six pre-trained retrievers without fine-tuning: EmbeddingGemma-300m, Qwen3-Embedding-0.6B, ReasonIR-8B
       (trained for reasoning-intensive retrieval), and three late-interaction models (answerai-colbert-small-v1,
       GTE-ModernColBERT-v1, Reason-ModernColBERT). Finally, GPT-5-mini reranks the top 100 candidates.
     </p>
     <p>
       Without fine-tuning, the best retriever for each move exceeds BM25 by only 12.0 (SPECIFY), 3.8 (ADDRESS), and
-      7.7 (BROADEN) MRR@10 points, and some score below BM25. Fine-tuning ModernBERT-embed-large multiplies its
-      MRR@10 by <b>1.7&times;, 2.4&times;, and 1.6&times;</b>, making it the strongest retriever on every move. Even
-      so, it ranks the gold sentence in its top 10 for only 40.0% of ADDRESS and 41.4% of BROADEN queries.
+      7.7 (BROADEN) MRR@10 points, and some score below BM25. Fine-tuning ModernBERT-embed-large on each move multiplies
+      its MRR@10 by <b>1.7&times;, 2.4&times;, and 1.6&times;</b>. Of the separate retrievers, the fine-tuned
+      ModernBERT-embed-large is the strongest on every move.
     </p>
 
     <div class="table-container">
@@ -491,34 +444,58 @@
           </tr>
           <tr>
             <td>ModernBERT-embed-large &mdash; baseline</td>
-            <td class="has-text-centered">26.7</td>
+            <td class="has-text-centered">26.0</td>
             <td class="has-text-centered">10.2</td>
             <td class="has-text-centered">17.3</td>
           </tr>
           <tr>
-            <td><b>ModernBERT-embed-large &mdash; fine-tuned</b></td>
-            <td class="has-text-centered"><b>46.7</b></td>
-            <td class="has-text-centered"><b>24.5</b></td>
-            <td class="has-text-centered"><b>27.3</b></td>
+            <td>ModernBERT-embed-large &mdash; separate retriever per move</td>
+            <td class="has-text-centered">44.1</td>
+            <td class="has-text-centered">24.5</td>
+            <td class="has-text-centered">27.3</td>
           </tr>
           <tr>
-            <td>ModernBERT-embed-large &mdash; fine-tuned + GPT-5-mini rerank</td>
+            <td><b>ModernBERT-embed-large &mdash; single retriever for all moves</b></td>
+            <td class="has-text-centered"><b>45.1</b></td>
+            <td class="has-text-centered"><b>33.1</b></td>
+            <td class="has-text-centered"><b>37.9</b></td>
+          </tr>
+          <tr>
+            <td>ModernBERT-embed-large &mdash; separate + GPT-5-mini rerank</td>
             <td class="has-text-centered">55.1</td>
             <td class="has-text-centered">37.7</td>
             <td class="has-text-centered">28.2</td>
+          </tr>
+          <tr>
+            <td>ModernBERT-embed-large &mdash; single + GPT-5-mini rerank</td>
+            <td class="has-text-centered">55.5</td>
+            <td class="has-text-centered">40.4</td>
+            <td class="has-text-centered">33.0</td>
           </tr>
         </tbody>
       </table>
     </div>
     <p class="fig-caption">
-      Headline results on the silver test set. Full tables for all 12 retrievers, setups, and metrics, and for the unfiltered test set, are in the paper.
+      Headline results on the silver test set (MRR@10, %). Bold: best without reranking. Full tables for all
+      retrievers, setups, and metrics, and for the unfiltered test set, are in the paper.
+    </p>
+
+    <h4 class="title is-5">One retriever for all moves beats a separate retriever per move</h4>
+    <p>
+      For each of the three models, a single retriever trained on all three moves, with the move as an instruction,
+      outperforms the separate retrievers of that model on every move, by 1.0 to 2.8 MRR@10 points on SPECIFY,
+      8.7 to 11.9 on ADDRESS, and 10.1 to 10.6 on BROADEN. The gains are largest on the two moves with far fewer
+      training pairs. The single ModernBERT-embed-large is the strongest retriever without reranking on every move.
+      Even so, it ranks the gold sentence in its top 10 for only 51.8% of ADDRESS and 57.4% of BROADEN queries.
+      The task is far from solved. The single retrievers will be available on
+      <a href="https://huggingface.co/collections/maayans/ratio" target="_blank" rel="noopener">Hugging Face</a>.
     </p>
 
     <h4 class="title is-5">LLM reranking adds further gains</h4>
     <p>
-      Reranking helps all three fine-tuned retrievers, adding 8.4 to 15.5 MRR@10 points on SPECIFY and ADDRESS.
-      Fine-tuning and reranking are complementary: for ModernBERT-embed-large, together they add 28.4 (SPECIFY) and
-      27.5 (ADDRESS) points over the baseline, well above either alone. First-stage recall bounds the gains: the
+      On SPECIFY and ADDRESS, reranking adds 11.0 to 15.5 MRR@10 points to every fine-tuned retriever.
+      Fine-tuning and reranking are complementary: for ModernBERT-embed-large on SPECIFY and ADDRESS, fine-tuning
+      alone adds 18.1 and 14.3 points, whereas fine-tuning with reranking adds 29.1 and 27.5. First-stage recall bounds the gains: the
       fine-tuned retriever places the gold sentence in its top 100 for 80.8%, 61.3%, and 57.2% of SPECIFY, ADDRESS,
       and BROADEN queries.
     </p>
@@ -546,7 +523,7 @@
       therefore asked researchers to judge the retrieved candidates as inspirations. Five computer science graduate
       students, each with at least one publication, labeled 125 silver queries from their own subfields
       (39 SPECIFY, 40 ADDRESS, 46 BROADEN). For each query, they saw the top 10 of ModernBERT-embed-large before and
-      after fine-tuning as two shuffled, unlabeled lists, marked each candidate as useful or not, and chose the more
+      after fine-tuning on the move (the separate retriever) as two shuffled, unlabeled lists, marked each candidate as useful or not, and chose the more
       useful list.
     </p>
 

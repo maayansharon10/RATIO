@@ -1,0 +1,1640 @@
+marker,group
+"in contrast,",explicit_contrast
+"on the other hand,",explicit_contrast
+"conversely,",explicit_contrast
+"alternatively,",explicit_contrast
+"by contrast,",explicit_contrast
+"instead,",explicit_contrast
+"on the contrary,",explicit_contrast
+"contrastingly,",explicit_contrast
+"contrasted with,",explicit_contrast
+"viewed differently,",explicit_contrast
+"viewed from the opposite perspective,",explicit_contrast
+to counter,explicit_contrast
+explicit,explicit_similarity
+"similarly,",explicit_similarity
+"in other words,",explicit_similarity
+"likewise,",explicit_similarity
+"in the same way,",explicit_similarity
+"equally,",explicit_similarity
+"in a similar vein,",explicit_similarity
+"in a similar fashion,",explicit_similarity
+"in the same vein,",explicit_similarity
+"by the same token,",explicit_similarity
+"in like manner,",explicit_similarity
+This is similar to a case where,explicit_similarity
+"analogously,",implicit_similarity
+"by analogy,",implicit_similarity
+"drawing an analogy,",implicit_similarity
+"reframed,",implicit_similarity
+reframing,implicit_similarity
+inspired by,implicit_similarity
+we take inspiration,implicit_similarity
+"drawing a parallel,",implicit_similarity
+"As a result,",common_irrelevant
+"consequently,",common_irrelevant
+"as a consequence,",common_irrelevant
+"however,",common_irrelevant
+"therefore,",common_irrelevant
+"moreover,",common_irrelevant
+"thus,",common_irrelevant
+"furthermore,",common_irrelevant
+"in addition,",common_irrelevant
+"unfortunately,",DENYLIST
+"hence,",DENYLIST
+nevertheless,common_irrelevant
+"nevertheless,",common_irrelevant
+"also,",DENYLIST
+"indeed,",DENYLIST
+"in fact,",DENYLIST
+"secondly,",DENYLIST
+"in section 2,",DENYLIST
+"in this regard,",DENYLIST
+"formally,",DENYLIST
+"later,",DENYLIST
+"in the following,",DENYLIST
+"afterwards,",DENYLIST
+"in our case,",DENYLIST
+"in our experiments,",DENYLIST
+"without loss of generality,",DENYLIST
+"during training,",DENYLIST
+"third,",DENYLIST
+"initially,",DENYLIST
+"for this purpose,",common_irrelevant
+"among them,",DENYLIST
+additionally,DENYLIST
+"additionally,",common_irrelevant
+"in this paper,",DENYLIST
+"in general,",common_irrelevant
+"further,",DENYLIST
+"in this case,",DENYLIST
+"recently,",DENYLIST
+"in practice,",DENYLIST
+"in the future,",DENYLIST
+"besides,",DENYLIST
+"here,",DENYLIST
+"that is,",common_irrelevant
+"currently,",DENYLIST
+"of course,",DENYLIST
+"overall,",DENYLIST
+"yet,",DENYLIST
+"as such,",DENYLIST
+"in summary,",DENYLIST
+"nonetheless,",DENYLIST
+"at the same time,",DENYLIST
+"clearly,",DENYLIST
+"interestingly,",DENYLIST
+"in this section,",DENYLIST
+"then,",DENYLIST
+"for this reason,",DENYLIST
+"obviously,",DENYLIST
+"meanwhile,",DENYLIST
+"in this work,",DENYLIST
+"generally,",DENYLIST
+"in future work,",DENYLIST
+"accordingly,",DENYLIST
+"still,",DENYLIST
+"but,",DENYLIST
+"on the one hand,",DENYLIST
+"again,",DENYLIST
+"in conclusion,",DENYLIST
+"in this context,",DENYLIST
+"in recent years,",DENYLIST
+"in this study,",DENYLIST
+"typically,",DENYLIST
+"this,",DENYLIST
+"lastly,",DENYLIST
+"ideally,",DENYLIST
+"to this end,",DENYLIST
+"in this way,",DENYLIST
+"at present,",DENYLIST
+"so far,",DENYLIST
+"more importantly,",DENYLIST
+"in some cases,",DENYLIST
+"otherwise,",DENYLIST
+"actually,",DENYLIST
+"rather,",DENYLIST
+"intuitively,",DENYLIST
+"next,",DENYLIST
+"importantly,",DENYLIST
+"in such cases,",DENYLIST
+"first of all,",DENYLIST
+"as future work,",DENYLIST
+"traditionally,",DENYLIST
+"more recently,",DENYLIST
+"fortunately,",DENYLIST
+"nowadays,",DENYLIST
+"although,",DENYLIST
+"in principle,",DENYLIST
+"to our knowledge,",DENYLIST
+"notably,",DENYLIST
+"usually,",DENYLIST
+"to date,",DENYLIST
+"as expected,",DENYLIST
+in this regard,DENYLIST
+on one hand,DENYLIST
+ultimately,DENYLIST
+for future work,DENYLIST
+in this sense,DENYLIST
+today,DENYLIST
+in short,DENYLIST
+often,DENYLIST
+surprisingly,DENYLIST
+note that,DENYLIST
+"note that,",DENYLIST
+"in many cases,",DENYLIST
+"in any case,",DENYLIST
+"in these cases,",DENYLIST
+"now,",DENYLIST
+"in future,",DENYLIST
+"namely,",DENYLIST
+"in reality,",DENYLIST
+"taken together,",DENYLIST
+"for these reasons,",DENYLIST
+naturally,DENYLIST
+as mentioned above,DENYLIST
+especially,DENYLIST
+note,DENYLIST
+in that case,DENYLIST
+it is,DENYLIST
+in this article,DENYLIST
+in sum,DENYLIST
+in most cases,DENYLIST
+in both cases,DENYLIST
+in this respect,DENYLIST
+in the following,DENYLIST
+"subsequently,",DENYLIST
+in our case,DENYLIST
+as mentioned earlier,DENYLIST
+to summarize,DENYLIST
+in this situation,DENYLIST
+and,DENYLIST
+generally speaking,DENYLIST
+in such a case,DENYLIST
+theoretically,DENYLIST
+in our future work,DENYLIST
+most importantly,DENYLIST
+as a matter of fact,DENYLIST
+in turn,DENYLIST
+certainly,DENYLIST
+because of this,DENYLIST
+in this scenario,DENYLIST
+at this point,DENYLIST
+in our experiments,DENYLIST
+to conclude,DENYLIST
+apparently,DENYLIST
+in theory,DENYLIST
+sometimes,DENYLIST
+together,DENYLIST
+in the past,DENYLIST
+in comparison,DENYLIST
+in the literature,DENYLIST
+there are,DENYLIST
+after all,DENYLIST
+despite this,DENYLIST
+this is because,DENYLIST
+even so,DENYLIST
+as can be seen,DENYLIST
+eventually,DENYLIST
+last but not least,DENYLIST
+last,DENYLIST
+as a future work,DENYLIST
+for this purpose,DENYLIST
+essentially,DENYLIST
+as mentioned before,DENYLIST
+if so,DENYLIST
+among them,DENYLIST
+in essence,DENYLIST
+not surprisingly,DENYLIST
+there is,DENYLIST
+later,DENYLIST
+in the next section,DENYLIST
+since,DENYLIST
+in our opinion,DENYLIST
+initially,DENYLIST
+on the other side,DENYLIST
+as discussed above,DENYLIST
+this approach,DENYLIST
+in our study,DENYLIST
+basically,DENYLIST
+that said,DENYLIST
+this way,DENYLIST
+previously,DENYLIST
+this is,DENYLIST
+historically,DENYLIST
+to sum up,DENYLIST
+thereby,DENYLIST
+arguably,DENYLIST
+until now,DENYLIST
+age,DENYLIST
+in figure 14,DENYLIST
+"and lastly,",DENYLIST
+"lastly and most importantly,",DENYLIST
+"third and lastly,",DENYLIST
+"lastly but not the least,",DENYLIST
+"thirdly and lastly,",DENYLIST
+"lastly and perhaps most importantly,",DENYLIST
+"lastly and arguably most importantly,",DENYLIST
+"8 lastly,",DENYLIST
+"lastly but importantly,",DENYLIST
+"4 lastly,",DENYLIST
+"7 lastly,",DENYLIST
+"10 lastly,",DENYLIST
+"1 lastly,",DENYLIST
+"in the present study,",DENYLIST
+"in the future work,",DENYLIST
+"evidently,",DENYLIST
+"in doing so,",DENYLIST
+"in the near future,",DENYLIST
+"in the latter case,",DENYLIST
+"on average,",DENYLIST
+"normally,",DENYLIST
+"in either case,",DENYLIST
+"in section 4,",DENYLIST
+"even worse,",DENYLIST
+"in this example,",DENYLIST
+"in consequence,",common_irrelevant
+"for this,",DENYLIST
+"in addition to this,",DENYLIST
+"in other cases,",DENYLIST
+"that is to say,",DENYLIST
+"while,",DENYLIST
+"in the worst case,",DENYLIST
+"in our work,",DENYLIST
+"as far as we know,",DENYLIST
+"once again,",DENYLIST
+"perhaps,",DENYLIST
+"for that reason,",DENYLIST
+"in effect,",DENYLIST
+"in the end,",DENYLIST
+"up to now,",DENYLIST
+"in section 5,",DENYLIST
+"as mentioned,",DENYLIST
+"all in all,",DENYLIST
+"altogether,",DENYLIST
+"until recently,",DENYLIST
+"in future research,",DENYLIST
+"consider,",DENYLIST
+"what is more,",DENYLIST
+"as noted above,",DENYLIST
+"since then,",DENYLIST
+"in such situations,",DENYLIST
+"in the meantime,",DENYLIST
+"as discussed earlier,",DENYLIST
+"in section 3,",DENYLIST
+"thus far,",DENYLIST
+"at first glance,",DENYLIST
+"admittedly,",DENYLIST
+"whereas,",DENYLIST
+"to address this,",DENYLIST
+"presently,",DENYLIST
+"in this setting,",DENYLIST
+"as previously mentioned,",DENYLIST
+"in this approach,",DENYLIST
+"as we can see,",DENYLIST
+"in all cases,",DENYLIST
+"though,",DENYLIST
+"crucially,",DENYLIST
+"to do so,",DENYLIST
+"remarkably,",DENYLIST
+"from this perspective,",DENYLIST
+"this means that,",DENYLIST
+"as mentioned previously,",DENYLIST
+"in our view,",DENYLIST
+"in the previous section,",DENYLIST
+"in this experiment,",DENYLIST
+"in our experience,",DENYLIST
+"at the moment,",DENYLIST
+"there,",DENYLIST
+"correspondingly,",DENYLIST
+"regardless,",DENYLIST
+"as mentioned in the introduction,",DENYLIST
+"unsurprisingly,",DENYLIST
+"besides that,",DENYLIST
+"anyway,",DENYLIST
+"it should be noted,",DENYLIST
+"after that,",DENYLIST
+"presumably,",DENYLIST
+"for simplicity,",DENYLIST
+"in many applications,",DENYLIST
+"undoubtedly,",DENYLIST
+"in this research,",DENYLIST
+"as an alternative,",DENYLIST
+"as already mentioned,",DENYLIST
+"by doing so,",DENYLIST
+"over the years,",DENYLIST
+"in future studies,",DENYLIST
+"in total,",DENYLIST
+"in what follows,",DENYLIST
+"we note,",DENYLIST
+"over time,",DENYLIST
+"in future works,",DENYLIST
+"below,",DENYLIST
+"as well,",DENYLIST
+"in this subsection,",DENYLIST
+"if this is the case,",DENYLIST
+"to our best knowledge,",DENYLIST
+"collectively,",DENYLIST
+"most notably,",DENYLIST
+"to achieve this,",DENYLIST
+"simultaneously,",DENYLIST
+"as another example,",DENYLIST
+"in our example,",DENYLIST
+"in the above example,",DENYLIST
+"in the example,",DENYLIST
+"in the example above,",DENYLIST
+"for this example,",DENYLIST
+"in these examples,",DENYLIST
+"for another example,",DENYLIST
+"in the previous example,",DENYLIST
+"from this example,",DENYLIST
+"another example,",DENYLIST
+"in 2007,",DENYLIST
+"in both examples,",DENYLIST
+"second,",DENYLIST
+"as a second example,",DENYLIST
+"in this particular example,",DENYLIST
+"1 for example,",DENYLIST
+"as a final example,",DENYLIST
+"if successful,",DENYLIST
+"motivated by this,",DENYLIST
+"as of today,",DENYLIST
+"anyhow,",DENYLIST
+"on top of this,",DENYLIST
+"and second,",DENYLIST
+"looking forward,",DENYLIST
+"last but not the least,",DENYLIST
+"to the contrary,",DENYLIST
+"as it stands,",DENYLIST
+"oftentimes,",DENYLIST
+"in europe,",DENYLIST
+"we found that,",DENYLIST
+"as a whole,",DENYLIST
+"In universal terms,",DENYLIST
+"viewed collectively,",DENYLIST
+In drawing a general conclusion,DENYLIST
+"In the general case,",DENYLIST
+This demonstrates that,DENYLIST
+"Stepping back,",DENYLIST
+A closer examination reveals,DENYLIST
+"upon a closer examination,",DENYLIST
+"Breaking this down,",DENYLIST
+"To elaborate,",DENYLIST
+"in this sense,",DENYLIST
+"in comparison,",DENYLIST
+"in both cases,",DENYLIST
+"thirdly,",DENYLIST
+"as can be seen,",DENYLIST
+"concretely,",DENYLIST
+"to do this,",DENYLIST
+"this way,",DENYLIST
+"surprisingly,",DENYLIST
+"note,",DENYLIST
+"ultimately,",DENYLIST
+"in our study,",DENYLIST
+"briefly,",DENYLIST
+"in that case,",DENYLIST
+"in this scenario,",DENYLIST
+"on one hand,",DENYLIST
+"at this point,",DENYLIST
+"fourth,",DENYLIST
+"in turn,",DENYLIST
+"for comparison,",DENYLIST
+"essentially,",DENYLIST
+"afterward,",DENYLIST
+"thereby,",DENYLIST
+"in detail,",DENYLIST
+"in short,",DENYLIST
+"together,",DENYLIST
+"in this model,",DENYLIST
+"in most cases,",DENYLIST
+"naturally,",DENYLIST
+"as mentioned above,",DENYLIST
+"thereafter,",DENYLIST
+"in this method,",DENYLIST
+"basically,",DENYLIST
+"in the first stage,",DENYLIST
+"in this article,",DENYLIST
+"theoretically,",DENYLIST
+"at first,",DENYLIST
+"based on this,",DENYLIST
+"in essence,",DENYLIST
+"as before,",DENYLIST
+"eventually,",DENYLIST
+"among these,",DENYLIST
+"in the first step,",DENYLIST
+"often,",DENYLIST
+"today,",DENYLIST
+"generally speaking,",DENYLIST
+"at this time,",DENYLIST
+"by default,",DENYLIST
+"in section iii,",DENYLIST
+"in this process,",DENYLIST
+"to see this,",DENYLIST
+"in section ii,",DENYLIST
+"most importantly,",DENYLIST
+"by definition,",DENYLIST
+"this is because,",DENYLIST
+"as shown,",DENYLIST
+"despite this,",DENYLIST
+"in the second stage,",DENYLIST
+"in this respect,",DENYLIST
+"in the experiment,",DENYLIST
+"previously,",DENYLIST
+"and,",DENYLIST
+"at this stage,",DENYLIST
+"for convenience,",DENYLIST
+"in the literature,",DENYLIST
+"as mentioned earlier,",DENYLIST
+"since,",DENYLIST
+"in this situation,",DENYLIST
+"in the first case,",DENYLIST
+"of these,",DENYLIST
+"empirically,",DENYLIST
+"in this figure,",DENYLIST
+"herein,",DENYLIST
+"if so,",DENYLIST
+"if not,",DENYLIST
+"in the second step,",DENYLIST
+"last,",DENYLIST
+"in each iteration,",DENYLIST
+"in section iv,",DENYLIST
+"in such a case,",DENYLIST
+"in this step,",DENYLIST
+"for a fair comparison,",DENYLIST
+"sometimes,",DENYLIST
+"because of this,",DENYLIST
+"in figure 3,",DENYLIST
+"mathematically,",DENYLIST
+"in parallel,",DENYLIST
+"as mentioned before,",DENYLIST
+"in figure 4,",DENYLIST
+"during inference,",DENYLIST
+"for that,",DENYLIST
+"in our experiment,",DENYLIST
+"in figure 2,",DENYLIST
+"in brief,",DENYLIST
+"in table 1,",DENYLIST
+"in the figure,",DENYLIST
+"in theory,",DENYLIST
+"in our implementation,",DENYLIST
+"concurrently,",DENYLIST
+"in our model,",DENYLIST
+"the results,",DENYLIST
+"it is,",DENYLIST
+"from the results,",DENYLIST
+"in figure 5,",DENYLIST
+"at last,",DENYLIST
+"in this framework,",DENYLIST
+"in table 2,",DENYLIST
+"in the next section,",DENYLIST
+"in our approach,",DENYLIST
+"in figure 1,",DENYLIST
+"on the other side,",DENYLIST
+"in each case,",DENYLIST
+"apparently,",DENYLIST
+"by construction,",DENYLIST
+"in this manner,",DENYLIST
+"in section 6,",DENYLIST
+"after training,",DENYLIST
+"roughly speaking,",DENYLIST
+"more formally,",DENYLIST
+"for this study,",DENYLIST
+"in the experiments,",DENYLIST
+"of note,",DENYLIST
+"from this,",DENYLIST
+"after this,",DENYLIST
+"in the next step,",DENYLIST
+"in figure 6,",DENYLIST
+"that said,",DENYLIST
+"practically,",DENYLIST
+"consequently, to address this",common_irrelevant
+"consequently, to address this limitation",common_irrelevant
+"consequently, to mitigate this",common_irrelevant
+"consequently, to overcome this",common_irrelevant
+"consequently, to overcome this limitation",common_irrelevant
+"consequently, to resolve this",common_irrelevant
+"consequently, to tackle this",common_irrelevant
+inspired by these challenges,DENYLIST
+inspired by these findings,DENYLIST
+inspired by these issues,DENYLIST
+inspired by these limitations,DENYLIST
+inspired by these observations,DENYLIST
+inspired by this,DENYLIST
+inspired by this challenge,DENYLIST
+inspired by this finding,DENYLIST
+inspired by this gap,DENYLIST
+inspired by this issue,DENYLIST
+inspired by this limitation,DENYLIST
+inspired by this observation,DENYLIST
+inspired by this problem,DENYLIST
+motivated by these challenges,DENYLIST
+motivated by these findings,DENYLIST
+motivated by these issues,DENYLIST
+motivated by these limitations,DENYLIST
+motivated by these observations,DENYLIST
+motivated by this,DENYLIST
+motivated by this challenge,DENYLIST
+motivated by this finding,DENYLIST
+motivated by this gap,DENYLIST
+motivated by this issue,DENYLIST
+motivated by this limitation,DENYLIST
+motivated by this observation,DENYLIST
+motivated by this problem,DENYLIST
+necessitated by these challenges,DENYLIST
+necessitated by these findings,DENYLIST
+necessitated by these issues,DENYLIST
+necessitated by these limitations,DENYLIST
+necessitated by these observations,DENYLIST
+necessitated by this,DENYLIST
+necessitated by this challenge,DENYLIST
+necessitated by this finding,DENYLIST
+necessitated by this gap,DENYLIST
+necessitated by this issue,DENYLIST
+necessitated by this limitation,DENYLIST
+necessitated by this observation,DENYLIST
+necessitated by this problem,DENYLIST
+prompted by these challenges,DENYLIST
+prompted by these findings,DENYLIST
+prompted by these issues,DENYLIST
+prompted by these limitations,DENYLIST
+prompted by these observations,DENYLIST
+prompted by this,DENYLIST
+prompted by this challenge,DENYLIST
+prompted by this finding,DENYLIST
+prompted by this gap,DENYLIST
+prompted by this issue,DENYLIST
+prompted by this limitation,DENYLIST
+prompted by this observation,DENYLIST
+prompted by this problem,DENYLIST
+spurred by these challenges,DENYLIST
+spurred by these findings,DENYLIST
+spurred by these issues,DENYLIST
+spurred by these limitations,DENYLIST
+spurred by these observations,DENYLIST
+spurred by this,DENYLIST
+spurred by this challenge,DENYLIST
+spurred by this finding,DENYLIST
+spurred by this gap,DENYLIST
+spurred by this issue,DENYLIST
+spurred by this limitation,DENYLIST
+spurred by this observation,DENYLIST
+spurred by this problem,DENYLIST
+triggered by these challenges,DENYLIST
+triggered by these findings,DENYLIST
+triggered by these issues,DENYLIST
+triggered by these limitations,DENYLIST
+triggered by these observations,DENYLIST
+triggered by this,DENYLIST
+triggered by this challenge,DENYLIST
+triggered by this finding,DENYLIST
+triggered by this gap,DENYLIST
+triggered by this issue,DENYLIST
+triggered by this limitation,DENYLIST
+triggered by this observation,DENYLIST
+triggered by this problem,DENYLIST
+these call for,DENYLIST
+these call for a new approach,DENYLIST
+these call for the need for,DENYLIST
+these challenges motivate,DENYLIST
+these challenges motivate a new approach,DENYLIST
+these challenges motivate the need for,DENYLIST
+these demand,DENYLIST
+these demand a new approach,DENYLIST
+these demand the need for,DENYLIST
+these issues motivate,DENYLIST
+these issues motivate a new approach,DENYLIST
+these issues motivate the need for,DENYLIST
+these limitations motivate,DENYLIST
+these limitations motivate a new approach,DENYLIST
+these limitations motivate the need for,DENYLIST
+these motivate,DENYLIST
+these motivate a new approach,DENYLIST
+these motivate the need for,DENYLIST
+these necessitate,DENYLIST
+these necessitate a new approach,DENYLIST
+these necessitate the need for,DENYLIST
+this calls for,DENYLIST
+this calls for a new approach,DENYLIST
+this calls for the need for,DENYLIST
+this challenge motivates,DENYLIST
+this challenge motivates a new approach,DENYLIST
+this challenge motivates the need for,DENYLIST
+this demands,DENYLIST
+this demands a new approach,DENYLIST
+this demands the need for,DENYLIST
+this finding motivates,DENYLIST
+this gap motivates,DENYLIST
+this gap motivates a new approach,DENYLIST
+this gap motivates the need for,DENYLIST
+this gap necessitates,DENYLIST
+this gap necessitates a new approach,DENYLIST
+this gap necessitates the need for,DENYLIST
+this inspires,DENYLIST
+this leads us to,DENYLIST
+this limitation motivates,DENYLIST
+this limitation motivates a new approach,DENYLIST
+this limitation motivates the need for,DENYLIST
+this limitation necessitates,DENYLIST
+this limitation necessitates a new approach,DENYLIST
+this limitation necessitates the need for,DENYLIST
+this motivates,DENYLIST
+this motivates a new approach,DENYLIST
+this motivates the need for,DENYLIST
+this necessitates,DENYLIST
+this necessitates a new approach,DENYLIST
+this necessitates the need for,DENYLIST
+this observation motivates,DENYLIST
+this problem motivates,DENYLIST
+this problem motivates a new approach,DENYLIST
+this problem motivates the need for,DENYLIST
+this problem necessitates,DENYLIST
+this problem necessitates a new approach,DENYLIST
+this problem necessitates the need for,DENYLIST
+this prompts,DENYLIST
+this prompts a new approach,DENYLIST
+this prompts the need for,DENYLIST
+this requires,DENYLIST
+this suggests the need for,DENYLIST
+as a reaction to these challenges,DENYLIST
+as a reaction to these issues,DENYLIST
+as a reaction to these limitations,DENYLIST
+as a reaction to this,DENYLIST
+as a reaction to this challenge,DENYLIST
+as a reaction to this issue,DENYLIST
+as a reaction to this limitation,DENYLIST
+as a reaction to this problem,DENYLIST
+confronted with these challenges,DENYLIST
+confronted with these issues,DENYLIST
+confronted with these limitations,DENYLIST
+confronted with this,DENYLIST
+confronted with this challenge,DENYLIST
+confronted with this issue,DENYLIST
+confronted with this limitation,DENYLIST
+confronted with this problem,DENYLIST
+faced with these challenges,DENYLIST
+faced with these issues,DENYLIST
+faced with these limitations,DENYLIST
+faced with this,DENYLIST
+faced with this challenge,DENYLIST
+faced with this issue,DENYLIST
+faced with this limitation,DENYLIST
+faced with this problem,DENYLIST
+given these challenges,DENYLIST
+given these issues,DENYLIST
+given these limitations,DENYLIST
+given this challenge,DENYLIST
+given this issue,DENYLIST
+given this limitation,DENYLIST
+given this problem,DENYLIST
+in light of these challenges,DENYLIST
+in light of these issues,DENYLIST
+in light of these limitations,DENYLIST
+in light of this challenge,DENYLIST
+in light of this issue,DENYLIST
+in light of this limitation,DENYLIST
+in light of this problem,DENYLIST
+in reaction to these challenges,DENYLIST
+in reaction to these issues,DENYLIST
+in reaction to these limitations,DENYLIST
+in reaction to this,DENYLIST
+in reaction to this challenge,DENYLIST
+in reaction to this issue,DENYLIST
+in reaction to this limitation,DENYLIST
+in reaction to this problem,DENYLIST
+in response to these challenges,DENYLIST
+in response to these issues,DENYLIST
+in response to these limitations,DENYLIST
+in response to this,DENYLIST
+in response to this challenge,DENYLIST
+in response to this issue,DENYLIST
+in response to this limitation,DENYLIST
+in response to this problem,DENYLIST
+in view of these challenges,DENYLIST
+in view of these issues,DENYLIST
+in view of these limitations,DENYLIST
+in view of this challenge,DENYLIST
+in view of this issue,DENYLIST
+in view of this limitation,DENYLIST
+in view of this problem,DENYLIST
+to respond to these challenges,DENYLIST
+to respond to these issues,DENYLIST
+to respond to these limitations,DENYLIST
+to respond to this,DENYLIST
+to respond to this challenge,DENYLIST
+to respond to this issue,DENYLIST
+to respond to this limitation,DENYLIST
+to respond to this problem,DENYLIST
+as a countermeasure against this problem,DENYLIST
+as a countermeasure to this issue,DENYLIST
+as a fix for this issue,DENYLIST
+as a fix for this problem,DENYLIST
+as a remedy for this issue,DENYLIST
+as a remedy for this limitation,DENYLIST
+as a remedy to this problem,DENYLIST
+as a response to this issue,DENYLIST
+as a response to this limitation,DENYLIST
+as a response to this problem,DENYLIST
+as a solution to these limitations,DENYLIST
+as a solution to these problems,DENYLIST
+as a solution to this issue,DENYLIST
+as a solution to this limitation,DENYLIST
+as a solution to this problem,DENYLIST
+as a workaround for this issue,DENYLIST
+as a workaround for this limitation,DENYLIST
+as a workaround for this problem,DENYLIST
+as an answer to this challenge,DENYLIST
+as an answer to this problem,DENYLIST
+our solution to this issue,DENYLIST
+our solution to this limitation,DENYLIST
+our solution to this problem,DENYLIST
+as a countermeasure,DENYLIST
+as a fix,DENYLIST
+as a remedy,DENYLIST
+as a solution,DENYLIST
+as a workaround,DENYLIST
+our fix,DENYLIST
+our remedy,DENYLIST
+our resolution,DENYLIST
+our solution,DENYLIST
+for these purposes,DENYLIST
+for these reasons,DENYLIST
+for this reason,DENYLIST
+to that end,DENYLIST
+to this end,DENYLIST
+toward this end,DENYLIST
+toward this goal,DENYLIST
+towards this end,DENYLIST
+towards this goal,DENYLIST
+with this aim,DENYLIST
+with this aim in mind,DENYLIST
+with this goal in mind,DENYLIST
+with this in mind,DENYLIST
+with this motivation,DENYLIST
+with this objective,DENYLIST
+to attack this issue,DENYLIST
+to attack this problem,DENYLIST
+to compensate for this,DENYLIST
+to compensate for this limitation,DENYLIST
+to correct this,DENYLIST
+to correct this error,DENYLIST
+to minimize this,DENYLIST
+to minimize this issue,DENYLIST
+to offset this,DENYLIST
+to offset this effect,DENYLIST
+to reduce this,DENYLIST
+to reduce this issue,DENYLIST
+also,DENYLIST
+besides,DENYLIST
+furthermore,DENYLIST
+in addition,DENYLIST
+moreover,DENYLIST
+on top of that,DENYLIST
+what is more,DENYLIST
+in this work,DENYLIST
+our approach,DENYLIST
+our framework,DENYLIST
+our method,DENYLIST
+our model,DENYLIST
+we design,DENYLIST
+we develop,DENYLIST
+we introduce,DENYLIST
+we present,DENYLIST
+we propose,DENYLIST
+to alleviate,DENYLIST
+to avoid,DENYLIST
+to circumvent,DENYLIST
+to handle,DENYLIST
+to mitigate,DENYLIST
+to overcome,DENYLIST
+to remedy,DENYLIST
+to resolve,DENYLIST
+to solve,DENYLIST
+to tackle,DENYLIST
+along these lines,DENYLIST
+"along these lines, we propose",DENYLIST
+based on this finding,DENYLIST
+based on this insight,DENYLIST
+based on this observation,DENYLIST
+building on this,DENYLIST
+building on this insight,DENYLIST
+building on this observation,DENYLIST
+"building on this observation, we propose",DENYLIST
+building on this work,DENYLIST
+"building on this, we propose",DENYLIST
+building upon this,DENYLIST
+building upon this observation,DENYLIST
+"building upon this, we propose",DENYLIST
+drawing on this,DENYLIST
+drawing on this insight,DENYLIST
+drawing upon this,DENYLIST
+extending this,DENYLIST
+extending this work,DENYLIST
+following this,DENYLIST
+following this observation,DENYLIST
+in this spirit,DENYLIST
+"in this spirit, we propose",DENYLIST
+in this vein,DENYLIST
+"in this vein, we propose",DENYLIST
+leveraging this,DENYLIST
+leveraging this insight,DENYLIST
+on this basis,DENYLIST
+"on this basis, we propose",DENYLIST
+with this insight,DENYLIST
+"with this insight, we propose",DENYLIST
+with this observation,DENYLIST
+accordingly,DENYLIST
+hence,DENYLIST
+it follows that,DENYLIST
+thus,DENYLIST
+"therefore, we propose",common_irrelevant
+"thus, we propose",DENYLIST
+we therefore propose,common_irrelevant
+we thus propose,DENYLIST
+by contrast,DENYLIST
+conversely,DENYLIST
+however,common_irrelevant
+in spite of this,DENYLIST
+nonetheless,DENYLIST
+still,DENYLIST
+yet,DENYLIST
+crucially,DENYLIST
+importantly,DENYLIST
+in fact,DENYLIST
+indeed,DENYLIST
+interestingly,DENYLIST
+notably,DENYLIST
+remarkably,DENYLIST
+as an example,DENYLIST
+e.g.,DENYLIST
+for example,DENYLIST
+for instance,DENYLIST
+such as,DENYLIST
+broadly speaking,DENYLIST
+in general,DENYLIST
+more broadly,DENYLIST
+more generally,DENYLIST
+this implies,DENYLIST
+this indicates,DENYLIST
+this shows,DENYLIST
+this suggests,DENYLIST
+to shed light on this,DENYLIST
+to shed light on this issue,DENYLIST
+to shed light on this problem,DENYLIST
+driven by these observations,DENYLIST
+driven by this,DENYLIST
+driven by this finding,DENYLIST
+driven by this observation,DENYLIST
+driven by this principle,DENYLIST
+"driven by this, we introduce",DENYLIST
+"driven by this, we propose",DENYLIST
+encouraged by these observations,DENYLIST
+encouraged by this,DENYLIST
+encouraged by this finding,DENYLIST
+encouraged by this observation,DENYLIST
+encouraged by this principle,DENYLIST
+"encouraged by this, we introduce",DENYLIST
+"encouraged by this, we propose",DENYLIST
+fueled by these observations,DENYLIST
+fueled by this,DENYLIST
+fueled by this finding,DENYLIST
+fueled by this observation,DENYLIST
+fueled by this principle,DENYLIST
+"fueled by this, we introduce",DENYLIST
+"fueled by this, we propose",DENYLIST
+guided by these observations,DENYLIST
+guided by this,DENYLIST
+guided by this finding,DENYLIST
+guided by this observation,DENYLIST
+guided by this principle,DENYLIST
+"guided by this, we introduce",DENYLIST
+"guided by this, we propose",DENYLIST
+informed by these observations,DENYLIST
+informed by this,DENYLIST
+informed by this finding,DENYLIST
+informed by this observation,DENYLIST
+informed by this principle,DENYLIST
+"informed by this, we introduce",DENYLIST
+"informed by this, we propose",DENYLIST
+sparked by these observations,DENYLIST
+sparked by this,DENYLIST
+sparked by this finding,DENYLIST
+sparked by this observation,DENYLIST
+sparked by this principle,DENYLIST
+"sparked by this, we introduce",DENYLIST
+"sparked by this, we propose",DENYLIST
+stimulated by these observations,DENYLIST
+stimulated by this,DENYLIST
+stimulated by this finding,DENYLIST
+stimulated by this observation,DENYLIST
+stimulated by this principle,DENYLIST
+"stimulated by this, we introduce",DENYLIST
+"stimulated by this, we propose",DENYLIST
+in this case,DENYLIST
+in this context,DENYLIST
+given this,DENYLIST
+in light of this,DENYLIST
+in view of this,DENYLIST
+i.e.,DENYLIST
+in other words,DENYLIST
+namely,DENYLIST
+put differently,DENYLIST
+that is,DENYLIST
+in the same way,DENYLIST
+likewise,DENYLIST
+similarly,DENYLIST
+more specifically,DENYLIST
+specifically,common_irrelevant
+to be specific,DENYLIST
+as such,DENYLIST
+finally,DENYLIST
+first,DENYLIST
+meanwhile,DENYLIST
+next,DENYLIST
+subsequently,DENYLIST
+to account for this,DENYLIST
+to answer this,DENYLIST
+to approach this,DENYLIST
+to improve on,DENYLIST
+to improve on this,DENYLIST
+to improve upon,DENYLIST
+to improve upon this,DENYLIST
+to improve upon this approach,DENYLIST
+to relax this,DENYLIST
+"drawing from this,",DENYLIST
+"drawing from this idea,",DENYLIST
+"drawing on these ideas,",DENYLIST
+"drawing upon these findings,",DENYLIST
+"drawing on these examples,",DENYLIST
+"drawing on this,",DENYLIST
+"drawing on these insights,",DENYLIST
+"drawing from our findings,",DENYLIST
+"drawing from these findings,",DENYLIST
+generalizing this,DENYLIST
+extending this idea,DENYLIST
+extending this further,DENYLIST
+extending this observation,DENYLIST
+extending this result,DENYLIST
+extending this argument,DENYLIST
+abstracting this,DENYLIST
+going beyond this,DENYLIST
+beyond this example,DENYLIST
+stepping back,DENYLIST
+taking a step back,DENYLIST
+in a general setting,DENYLIST
+in the general case,DENYLIST
+in the general setting,DENYLIST
+in abstract terms,DENYLIST
+lifting this to,DENYLIST
+lifting this result to,DENYLIST
+this extends to,DENYLIST
+in a general way,DENYLIST
+in generic terms,DENYLIST
+universally,DENYLIST
+generically,DENYLIST
+expanding on this,DENYLIST
+expanding this,DENYLIST
+beyond specifics,DENYLIST
+generalizing those findings,DENYLIST
+This resonates with the broader idea that,DENYLIST
+"This reflects a broader observation, ",DENYLIST
+"at a macro scale, that",DENYLIST
+"at a macro scale, these",DENYLIST
+"at a macro scale, this",DENYLIST
+"at a macro scale, those",DENYLIST
+by generalizing from these,DENYLIST
+by generalizing from those,DENYLIST
+by generalizing that,DENYLIST
+by generalizing these,DENYLIST
+by generalizing this,DENYLIST
+by generalizing those,DENYLIST
+demonstrate these in a more broaden,DENYLIST
+demonstrate these more broadly,DENYLIST
+demonstrate those in a more broaden,DENYLIST
+demonstrate those more broadly,DENYLIST
+demonstrate those more generally,DENYLIST
+demonstrates that in a more broaden,DENYLIST
+demonstrates that more broadly,DENYLIST
+demonstrates this in a more broaden,DENYLIST
+demonstrating that in a more broaden,DENYLIST
+demonstrating that more broadly,DENYLIST
+demonstrating that more generally,DENYLIST
+demonstrating these in a more broaden,DENYLIST
+demonstrating these more broadly,DENYLIST
+demonstrating these more generally,DENYLIST
+demonstrating this in a more broaden,DENYLIST
+demonstrating this more generally,DENYLIST
+demonstrating those in a more broaden,DENYLIST
+demonstrating those more broadly,DENYLIST
+demonstrating those more generally,DENYLIST
+disclose these in a more broaden,DENYLIST
+disclose these more broadly,DENYLIST
+disclose these more generally,DENYLIST
+disclose those in a more broaden,DENYLIST
+disclose those more broadly,DENYLIST
+disclose those more generally,DENYLIST
+discloses that in a more broaden,DENYLIST
+discloses that more broadly,DENYLIST
+discloses that more generally,DENYLIST
+discloses this in a more broaden,DENYLIST
+discloses this more broadly,DENYLIST
+discloses this more generally,DENYLIST
+disclosing that in a more broaden,DENYLIST
+disclosing that more broadly,DENYLIST
+disclosing that more generally,DENYLIST
+disclosing these in a more broaden,DENYLIST
+disclosing these more broadly,DENYLIST
+disclosing these more generally,DENYLIST
+disclosing this in a more broaden,DENYLIST
+disclosing this more broadly,DENYLIST
+disclosing those in a more broaden,DENYLIST
+disclosing those more broadly,DENYLIST
+disclosing those more generally,DENYLIST
+encompass these in a more broaden,DENYLIST
+encompass these more generally,DENYLIST
+encompass those in a more broaden,DENYLIST
+encompass those more broadly,DENYLIST
+encompasses that in a more broaden,DENYLIST
+encompasses this in a more broaden,DENYLIST
+encompassing that in a more broaden,DENYLIST
+encompassing these in a more broaden,DENYLIST
+encompassing this in a more broaden,DENYLIST
+encompassing those in a more broaden,DENYLIST
+encompassing those more broadly,DENYLIST
+expanding from that,DENYLIST
+expanding from these,DENYLIST
+expanding from those,DENYLIST
+expanding on that,DENYLIST
+expanding on these,DENYLIST
+expanding on those,DENYLIST
+expanding that,DENYLIST
+expanding these,DENYLIST
+expanding those,DENYLIST
+expanding upon that,DENYLIST
+expanding upon these,DENYLIST
+expanding upon this,DENYLIST
+expanding upon those,DENYLIST
+expose these in a more broaden,DENYLIST
+expose these more broadly,DENYLIST
+expose these more generally,DENYLIST
+expose those in a more broaden,DENYLIST
+expose those more broadly,DENYLIST
+expose those more generally,DENYLIST
+exposes that in a more broaden,DENYLIST
+exposes that more broadly,DENYLIST
+exposes that more generally,DENYLIST
+exposes this in a more broaden,DENYLIST
+exposes this more broadly,DENYLIST
+exposes this more generally,DENYLIST
+exposing that in a more broaden,DENYLIST
+exposing that more broadly,DENYLIST
+exposing that more generally,DENYLIST
+exposing these in a more broaden,DENYLIST
+exposing these more broadly,DENYLIST
+exposing these more generally,DENYLIST
+exposing this in a more broaden,DENYLIST
+exposing this more broadly,DENYLIST
+exposing this more generally,DENYLIST
+exposing those in a more broaden,DENYLIST
+exposing those more broadly,DENYLIST
+exposing those more generally,DENYLIST
+express these in a more broaden,DENYLIST
+express those in a more broaden,DENYLIST
+express those more broadly,DENYLIST
+expresses that in a more broaden,DENYLIST
+expresses this in a more broaden,DENYLIST
+expressing that in a more broaden,DENYLIST
+expressing these in a more broaden,DENYLIST
+expressing this in a more broaden,DENYLIST
+expressing those in a more broaden,DENYLIST
+expressing those more broadly,DENYLIST
+expressing those more generally,DENYLIST
+extending beyond that,DENYLIST
+extending beyond these,DENYLIST
+extending beyond this,DENYLIST
+extending beyond those,DENYLIST
+extending on that,DENYLIST
+extending on these,DENYLIST
+extending on this,DENYLIST
+extending on those,DENYLIST
+extending that,DENYLIST
+extending these,DENYLIST
+extending those,DENYLIST
+fine tuning that,DENYLIST
+fine tuning these,DENYLIST
+fine tuning this,DENYLIST
+fine tuning those,DENYLIST
+highlight these in a more broaden,DENYLIST
+highlight these more broadly,DENYLIST
+highlight these more generally,DENYLIST
+highlight those in a more broaden,DENYLIST
+highlight those more broadly,DENYLIST
+highlight those more generally,DENYLIST
+highlighting that in a more broaden,DENYLIST
+highlighting that more broadly,DENYLIST
+highlighting these in a more broaden,DENYLIST
+highlighting these more broadly,DENYLIST
+highlighting these more generally,DENYLIST
+highlighting this in a more broaden,DENYLIST
+highlighting this more broadly,DENYLIST
+highlighting this more generally,DENYLIST
+highlighting those in a more broaden,DENYLIST
+highlighting those more broadly,DENYLIST
+highlighting those more generally,DENYLIST
+highlights that in a more broaden,DENYLIST
+highlights that more broadly,DENYLIST
+highlights this in a more broaden,DENYLIST
+highlights this more broadly,DENYLIST
+highlights this more generally,DENYLIST
+implies that in a more broaden,DENYLIST
+implies this in a more broaden,DENYLIST
+imply these in a more broaden,DENYLIST
+imply these more broadly,DENYLIST
+imply those in a more broaden,DENYLIST
+imply those more broadly,DENYLIST
+implying that in a more broaden,DENYLIST
+implying that more broadly,DENYLIST
+implying these in a more broaden,DENYLIST
+implying these more broadly,DENYLIST
+implying these more generally,DENYLIST
+implying this in a more broaden,DENYLIST
+implying those in a more broaden,DENYLIST
+implying those more broadly,DENYLIST
+implying those more generally,DENYLIST
+indicate these in a more broaden,DENYLIST
+indicate those in a more broaden,DENYLIST
+indicate those more broadly,DENYLIST
+indicate those more generally,DENYLIST
+indicates that in a more broaden,DENYLIST
+indicates that more broadly,DENYLIST
+indicates this in a more broaden,DENYLIST
+indicating that in a more broaden,DENYLIST
+indicating these in a more broaden,DENYLIST
+indicating these more broadly,DENYLIST
+indicating these more generally,DENYLIST
+indicating this in a more broaden,DENYLIST
+indicating those in a more broaden,DENYLIST
+indicating those more broadly,DENYLIST
+indicating those more generally,DENYLIST
+lead to these in a more broaden,DENYLIST
+lead to these more broadly,DENYLIST
+lead to these more generally,DENYLIST
+lead to those in a more broaden,DENYLIST
+lead to those more broadly,DENYLIST
+lead to those more generally,DENYLIST
+leading to that in a more broaden,DENYLIST
+leading to that more broadly,DENYLIST
+leading to that more generally,DENYLIST
+leading to these in a more broaden,DENYLIST
+leading to these more broadly,DENYLIST
+leading to these more generally,DENYLIST
+leading to this in a more broaden,DENYLIST
+leading to this more broadly,DENYLIST
+leading to this more generally,DENYLIST
+leading to those in a more broaden,DENYLIST
+leading to those more broadly,DENYLIST
+leading to those more generally,DENYLIST
+leads to that in a more broaden,DENYLIST
+leads to that more broadly,DENYLIST
+leads to that more generally,DENYLIST
+leads to this in a more broaden,DENYLIST
+leads to this more broadly,DENYLIST
+leads to this more generally,DENYLIST
+on a larger scale than that,DENYLIST
+on a larger scale than these,DENYLIST
+on a larger scale than this,DENYLIST
+on a larger scale than those,DENYLIST
+reveal these in a more broaden,DENYLIST
+reveal these more broadly,DENYLIST
+reveal these more generally,DENYLIST
+reveal those in a more broaden,DENYLIST
+reveal those more broadly,DENYLIST
+reveal those more generally,DENYLIST
+revealing that in a more broaden,DENYLIST
+revealing that more broadly,DENYLIST
+revealing these in a more broaden,DENYLIST
+revealing these more broadly,DENYLIST
+revealing these more generally,DENYLIST
+revealing this in a more broaden,DENYLIST
+revealing this more broadly,DENYLIST
+revealing this more generally,DENYLIST
+revealing those in a more broaden,DENYLIST
+revealing those more broadly,DENYLIST
+revealing those more generally,DENYLIST
+reveals that in a more broaden,DENYLIST
+reveals that more broadly,DENYLIST
+reveals this in a more broaden,DENYLIST
+reveals this more broadly,DENYLIST
+reveals this more generally,DENYLIST
+show these in a more broaden,DENYLIST
+show these more broadly,DENYLIST
+show these more generally,DENYLIST
+show those in a more broaden,DENYLIST
+show those more broadly,DENYLIST
+show those more generally,DENYLIST
+showing that in a more broaden,DENYLIST
+showing that more broadly,DENYLIST
+showing these in a more broaden,DENYLIST
+showing these more broadly,DENYLIST
+showing these more generally,DENYLIST
+showing this in a more broaden,DENYLIST
+showing those in a more broaden,DENYLIST
+showing those more broadly,DENYLIST
+showing those more generally,DENYLIST
+shows that in a more broaden,DENYLIST
+shows that more broadly,DENYLIST
+shows this in a more broaden,DENYLIST
+suggest these in a more broaden,DENYLIST
+suggest these more broadly,DENYLIST
+suggest these more generally,DENYLIST
+suggest those in a more broaden,DENYLIST
+suggest those more broadly,DENYLIST
+suggest those more generally,DENYLIST
+suggesting that in a more broaden,DENYLIST
+suggesting that more broadly,DENYLIST
+suggesting that more generally,DENYLIST
+suggesting these in a more broaden,DENYLIST
+suggesting these more broadly,DENYLIST
+suggesting these more generally,DENYLIST
+suggesting this in a more broaden,DENYLIST
+suggesting this more generally,DENYLIST
+suggesting those in a more broaden,DENYLIST
+suggesting those more broadly,DENYLIST
+suggesting those more generally,DENYLIST
+suggests that in a more broaden,DENYLIST
+suggests that more broadly,DENYLIST
+suggests this in a more broaden,DENYLIST
+suggests this more broadly,DENYLIST
+that demonstrates a more broaden,DENYLIST
+that demonstrates a more general,DENYLIST
+that demonstrates that in general,DENYLIST
+that demonstrating a more broaden,DENYLIST
+that demonstrating a more general,DENYLIST
+that demonstrating that in general,DENYLIST
+that discloses a more broaden,DENYLIST
+that discloses a more general,DENYLIST
+that discloses that in general,DENYLIST
+that disclosing a more broaden,DENYLIST
+that disclosing a more general,DENYLIST
+that disclosing that in general,DENYLIST
+that encompasses a more broaden,DENYLIST
+that encompasses that in general,DENYLIST
+that encompassing a more broaden,DENYLIST
+that encompassing that in general,DENYLIST
+that exposes a more broaden,DENYLIST
+that exposes that in general,DENYLIST
+that exposing a more broaden,DENYLIST
+that exposing a more general,DENYLIST
+that exposing that in general,DENYLIST
+that expresses a more broaden,DENYLIST
+that expresses that in general,DENYLIST
+that expressing a more broaden,DENYLIST
+that expressing a more general,DENYLIST
+that expressing that in general,DENYLIST
+that highlighting a more broaden,DENYLIST
+that highlighting a more general,DENYLIST
+that highlighting that in general,DENYLIST
+that highlights a more broaden,DENYLIST
+that highlights that in general,DENYLIST
+that implies a more broaden,DENYLIST
+that implies that in general,DENYLIST
+that implying a more broaden,DENYLIST
+that implying that in general,DENYLIST
+that indicates a more broaden,DENYLIST
+that indicates that in general,DENYLIST
+that indicating a more broaden,DENYLIST
+that indicating a more general,DENYLIST
+that indicating that in general,DENYLIST
+that leading to a more broaden,DENYLIST
+that leading to a more general,DENYLIST
+that leading to that in general,DENYLIST
+that leads to a more broaden,DENYLIST
+that leads to a more general,DENYLIST
+that leads to that in general,DENYLIST
+that revealing a more broaden,DENYLIST
+that revealing a more general,DENYLIST
+that revealing that in general,DENYLIST
+that reveals a more broaden,DENYLIST
+that reveals that in general,DENYLIST
+that showing a more broaden,DENYLIST
+that showing a more general,DENYLIST
+that showing that in general,DENYLIST
+that shows a more broaden,DENYLIST
+that shows a more general,DENYLIST
+that shows that in general,DENYLIST
+that suggesting a more broaden,DENYLIST
+that suggesting that in general,DENYLIST
+that suggests a more broaden,DENYLIST
+that suggests that in general,DENYLIST
+that unveiling a more broaden,DENYLIST
+that unveiling a more general,DENYLIST
+that unveiling that in general,DENYLIST
+that unveils a more broaden,DENYLIST
+that unveils that in general,DENYLIST
+these demonstrate a more broaden,DENYLIST
+these demonstrate that in general,DENYLIST
+these demonstrating a more broaden,DENYLIST
+these demonstrating a more general,DENYLIST
+these demonstrating that in general,DENYLIST
+these disclose a more broaden,DENYLIST
+these disclose that in general,DENYLIST
+these disclosing a more broaden,DENYLIST
+these disclosing a more general,DENYLIST
+these disclosing that in general,DENYLIST
+these encompass a more broaden,DENYLIST
+these encompass that in general,DENYLIST
+these encompassing a more broaden,DENYLIST
+these encompassing a more general,DENYLIST
+these encompassing that in general,DENYLIST
+these expose a more broaden,DENYLIST
+these expose a more general,DENYLIST
+these expose that in general,DENYLIST
+these exposing a more broaden,DENYLIST
+these exposing a more general,DENYLIST
+these exposing that in general,DENYLIST
+these express a more broaden,DENYLIST
+these express that in general,DENYLIST
+these expressing a more broaden,DENYLIST
+these expressing a more general,DENYLIST
+these expressing that in general,DENYLIST
+these highlight a more broaden,DENYLIST
+these highlight that in general,DENYLIST
+these highlighting a more broaden,DENYLIST
+these highlighting a more general,DENYLIST
+these highlighting that in general,DENYLIST
+these imply a more broaden,DENYLIST
+these imply that in general,DENYLIST
+these implying a more broaden,DENYLIST
+these implying that in general,DENYLIST
+these indicate a more broaden,DENYLIST
+these indicate that in general,DENYLIST
+these indicating a more broaden,DENYLIST
+these indicating that in general,DENYLIST
+these lead to a more broaden,DENYLIST
+these lead to a more general,DENYLIST
+these lead to that in general,DENYLIST
+these leading to a more broaden,DENYLIST
+these leading to a more general,DENYLIST
+these leading to that in general,DENYLIST
+these reveal a more broaden,DENYLIST
+these reveal that in general,DENYLIST
+these revealing a more broaden,DENYLIST
+these revealing a more general,DENYLIST
+these revealing that in general,DENYLIST
+these show a more broaden,DENYLIST
+these show a more general,DENYLIST
+these show that in general,DENYLIST
+these showing a more broaden,DENYLIST
+these showing a more general,DENYLIST
+these showing that in general,DENYLIST
+these suggest a more broaden,DENYLIST
+these suggest that in general,DENYLIST
+these suggesting a more broaden,DENYLIST
+these suggesting a more general,DENYLIST
+these suggesting that in general,DENYLIST
+these unveil a more broaden,DENYLIST
+these unveil that in general,DENYLIST
+these unveiling a more broaden,DENYLIST
+these unveiling a more general,DENYLIST
+these unveiling that in general,DENYLIST
+this demonstrates a more broaden,DENYLIST
+this demonstrates that in general,DENYLIST
+this demonstrating a more broaden,DENYLIST
+this demonstrating that in general,DENYLIST
+this discloses a more broaden,DENYLIST
+this discloses that in general,DENYLIST
+this disclosing a more broaden,DENYLIST
+this disclosing that in general,DENYLIST
+this encompasses a more broaden,DENYLIST
+this encompasses that in general,DENYLIST
+this encompassing a more broaden,DENYLIST
+this encompassing that in general,DENYLIST
+this exposes a more broaden,DENYLIST
+this exposes that in general,DENYLIST
+this exposing a more broaden,DENYLIST
+this exposing a more general,DENYLIST
+this exposing that in general,DENYLIST
+this expresses a more broaden,DENYLIST
+this expresses that in general,DENYLIST
+this expressing a more broaden,DENYLIST
+this expressing that in general,DENYLIST
+this highlighting a more broaden,DENYLIST
+this highlighting that in general,DENYLIST
+this highlights a more broaden,DENYLIST
+this highlights that in general,DENYLIST
+this implies a more broaden,DENYLIST
+this implies a more general,DENYLIST
+this implies that in general,DENYLIST
+this implying a more broaden,DENYLIST
+this implying a more general,DENYLIST
+this implying that in general,DENYLIST
+this indicates a more broaden,DENYLIST
+this indicates that in general,DENYLIST
+this indicating a more broaden,DENYLIST
+this indicating that in general,DENYLIST
+this leading to a more broaden,DENYLIST
+this leading to a more general,DENYLIST
+this leading to that in general,DENYLIST
+this leads to a more broaden,DENYLIST
+this leads to a more general,DENYLIST
+this leads to that in general,DENYLIST
+this revealing a more broaden,DENYLIST
+this revealing that in general,DENYLIST
+this reveals a more broaden,DENYLIST
+this reveals that in general,DENYLIST
+this showing a more broaden,DENYLIST
+this showing a more general,DENYLIST
+this showing that in general,DENYLIST
+this shows a more broaden,DENYLIST
+this shows a more general,DENYLIST
+this shows that in general,DENYLIST
+this suggesting a more broaden,DENYLIST
+this suggesting a more general,DENYLIST
+this suggesting that in general,DENYLIST
+this suggests a more broaden,DENYLIST
+this suggests that in general,DENYLIST
+this unveiling a more broaden,DENYLIST
+this unveiling that in general,DENYLIST
+this unveils a more broaden,DENYLIST
+this unveils that in general,DENYLIST
+those demonstrate a more broaden,DENYLIST
+those demonstrate a more general,DENYLIST
+those demonstrate that in general,DENYLIST
+those demonstrating a more broaden,DENYLIST
+those demonstrating a more general,DENYLIST
+those demonstrating that in general,DENYLIST
+those disclose a more broaden,DENYLIST
+those disclose a more general,DENYLIST
+those disclose that in general,DENYLIST
+those disclosing a more broaden,DENYLIST
+those disclosing a more general,DENYLIST
+those disclosing that in general,DENYLIST
+those encompass a more broaden,DENYLIST
+those encompass that in general,DENYLIST
+those encompassing a more broaden,DENYLIST
+those encompassing a more general,DENYLIST
+those encompassing that in general,DENYLIST
+those expose a more broaden,DENYLIST
+those expose a more general,DENYLIST
+those expose that in general,DENYLIST
+those exposing a more broaden,DENYLIST
+those exposing a more general,DENYLIST
+those exposing that in general,DENYLIST
+those express a more broaden,DENYLIST
+those express that in general,DENYLIST
+those expressing a more broaden,DENYLIST
+those expressing a more general,DENYLIST
+those expressing that in general,DENYLIST
+those highlight a more broaden,DENYLIST
+those highlight that in general,DENYLIST
+those highlighting a more broaden,DENYLIST
+those highlighting a more general,DENYLIST
+those highlighting that in general,DENYLIST
+those imply a more broaden,DENYLIST
+those imply that in general,DENYLIST
+those implying a more broaden,DENYLIST
+those implying a more general,DENYLIST
+those implying that in general,DENYLIST
+those indicate a more broaden,DENYLIST
+those indicate a more general,DENYLIST
+those indicate that in general,DENYLIST
+those indicating a more broaden,DENYLIST
+those indicating a more general,DENYLIST
+those indicating that in general,DENYLIST
+those lead to a more broaden,DENYLIST
+those lead to that in general,DENYLIST
+those leading to a more broaden,DENYLIST
+those leading to a more general,DENYLIST
+those leading to that in general,DENYLIST
+those reveal a more broaden,DENYLIST
+those reveal that in general,DENYLIST
+those revealing a more broaden,DENYLIST
+those revealing a more general,DENYLIST
+those revealing that in general,DENYLIST
+those show a more broaden,DENYLIST
+those show a more general,DENYLIST
+those show that in general,DENYLIST
+those showing a more broaden,DENYLIST
+those showing a more general,DENYLIST
+those showing that in general,DENYLIST
+those suggest a more broaden,DENYLIST
+those suggest that in general,DENYLIST
+those suggesting a more broaden,DENYLIST
+those suggesting a more general,DENYLIST
+those suggesting that in general,DENYLIST
+those unveil a more broaden,DENYLIST
+those unveil that in general,DENYLIST
+those unveiling a more broaden,DENYLIST
+those unveiling a more general,DENYLIST
+those unveiling that in general,DENYLIST
+"thus, we generalize that",DENYLIST
+"thus, we generalize these",DENYLIST
+"thus, we generalize this",DENYLIST
+"thus, we generalize those",DENYLIST
+to broaden that case,DENYLIST
+to broaden that example,DENYLIST
+to broaden that experiment,DENYLIST
+to broaden that phenomenon,DENYLIST
+to broaden that problem,DENYLIST
+to broaden these analyses,DENYLIST
+to broaden these cases,DENYLIST
+to broaden these examples,DENYLIST
+to broaden these experiments,DENYLIST
+to broaden these insights,DENYLIST
+to broaden these phenomena,DENYLIST
+to broaden these problems,DENYLIST
+to broaden this case,DENYLIST
+to broaden this example,DENYLIST
+to broaden this experiment,DENYLIST
+to broaden this phenomenon,DENYLIST
+to broaden this problem,DENYLIST
+to broaden those analyses,DENYLIST
+to broaden those cases,DENYLIST
+to broaden those examples,DENYLIST
+to broaden those experiments,DENYLIST
+to broaden those findings,DENYLIST
+to broaden those insights,DENYLIST
+to broaden those phenomena,DENYLIST
+to broaden those problems,DENYLIST
+to broaden those results,DENYLIST
+to fine tuning that,DENYLIST
+to fine tuning these,DENYLIST
+to fine tuning this,DENYLIST
+to fine tuning those,DENYLIST
+to generalize that analysis,DENYLIST
+to generalize that case,DENYLIST
+to generalize that example,DENYLIST
+to generalize that experiment,DENYLIST
+to generalize that finding,DENYLIST
+to generalize that insight,DENYLIST
+to generalize that phenomenon,DENYLIST
+to generalize that problem,DENYLIST
+to generalize that result,DENYLIST
+to generalize these analyses,DENYLIST
+to generalize these experiments,DENYLIST
+to generalize these findings,DENYLIST
+to generalize these phenomena,DENYLIST
+to generalize these problems,DENYLIST
+to generalize this experiment,DENYLIST
+to generalize this phenomenon,DENYLIST
+to generalize this problem,DENYLIST
+to generalize those analyses,DENYLIST
+to generalize those cases,DENYLIST
+to generalize those examples,DENYLIST
+to generalize those experiments,DENYLIST
+to generalize those findings,DENYLIST
+to generalize those phenomena,DENYLIST
+to generalize those problems,DENYLIST
+unveil these in a more broaden,DENYLIST
+unveil these more broadly,DENYLIST
+unveil these more generally,DENYLIST
+unveil those in a more broaden,DENYLIST
+unveil those more broadly,DENYLIST
+unveil those more generally,DENYLIST
+unveiling that in a more broaden,DENYLIST
+unveiling that more broadly,DENYLIST
+unveiling that more generally,DENYLIST
+unveiling these in a more broaden,DENYLIST
+unveiling these more broadly,DENYLIST
+unveiling these more generally,DENYLIST
+unveiling this in a more broaden,DENYLIST
+unveiling this more broadly,DENYLIST
+unveiling this more generally,DENYLIST
+unveiling those in a more broaden,DENYLIST
+unveiling those more broadly,DENYLIST
+unveiling those more generally,DENYLIST
+unveils that in a more broaden,DENYLIST
+unveils that more broadly,DENYLIST
+unveils this in a more broaden,DENYLIST
+unveils this more broadly,DENYLIST
+unveils this more generally,DENYLIST
+we are generalizing from that,DENYLIST
+we are generalizing from these,DENYLIST
+we are generalizing from this,DENYLIST
+we are generalizing from those,DENYLIST
+we generalize these,DENYLIST
+we generalize this,DENYLIST
+we generalize those,DENYLIST
+we observe from that,DENYLIST
+we observe from these,DENYLIST
+we observe from this,DENYLIST
+we observe from those,DENYLIST
+we observe that,DENYLIST
+we observe these,DENYLIST
+we observe this,DENYLIST
+we observe those,DENYLIST
+zooming out from that,DENYLIST
+zooming out from these,DENYLIST
+zooming out from those,DENYLIST
+zooming out of that,DENYLIST
+zooming out of these,DENYLIST
+zooming out of this,DENYLIST
+zooming out of those,DENYLIST
+zooming out on that,DENYLIST
+zooming out on these,DENYLIST
+zooming out on this,DENYLIST
+zooming out on those,DENYLIST
+zooming out to that,DENYLIST
+zooming out to these,DENYLIST
+zooming out to this,DENYLIST
+zooming out to those,DENYLIST
