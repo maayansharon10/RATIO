@@ -1,0 +1,96 @@
+{
+  "_comment": "One retriever for all three moves (paper, Appendix 'more retrievers'). Each query carries its move's instruction (config/move_instructions.json) inside the model's query prefix. The hyperparameters below are those of the runs behind the released single-retriever checkpoints. Unset TrainingArguments are train_model()'s defaults in src/train/3_train_models_hpo_ddp.py (bf16, linear schedule, NO_DUPLICATES batches, MultipleNegativesRankingLoss gathered across GPUs, trainer seed 42).",
+  "dataset": {
+    "repo_id": "maayans/RATIO",
+    "revision": "7fcd22bf33b41ab6ff7b04b656a94b31421a8a45",
+    "moves": ["address", "broaden", "specify"],
+    "seed": 0,
+    "n_val_specify": 10000,
+    "expected_train_pairs": {"address": 195605, "broaden": 195605, "specify": 2605515},
+    "expected_source_pairs": {"address": 195605, "broaden": 13687, "specify": 2605515},
+    "expected_broaden_copies": {"14x": 9700, "15x": 3987},
+    "expected_val_queries": {"address": 13082, "broaden": 495, "specify": 10000},
+    "expected_val_pool_rows": 361172
+  },
+  "world_size": 4,
+  "saves_per_epoch": 8,
+  "logging_steps": 100,
+  "selection_max_seq_length_cap": 512,
+  "models": {
+    "modernbert": {
+      "repo_model_key": "modernbert-embed-large",
+      "repo_query_setup": "querySentence_prompt_search_query",
+      "base_model_path": "lightonai/modernbert-embed-large",
+      "base_model_revision": "95a19bff4963b66d3c14fd4a20d147ebb4aaccfc",
+      "trust_remote_code": false,
+      "anchor_column": "querySentence_prompt_search_query",
+      "positive_column": "goldSentence_prompt_search_query",
+      "max_seq_length": 512,
+      "reference_compile": false,
+      "hyperparams": {
+        "num_train_epochs": 1,
+        "batch_size": 24,
+        "gradient_accumulation_steps": 1,
+        "learning_rate": 3e-05,
+        "warmup_ratio": 0.1,
+        "weight_decay": 0.0,
+        "max_grad_norm": 1.0
+      },
+      "released_checkpoint": "checkpoint-31208"
+    },
+    "mpnet": {
+      "repo_model_key": "all-mpnet-base-v2",
+      "repo_query_setup": "querySentence_prompt",
+      "base_model_path": "sentence-transformers/all-mpnet-base-v2",
+      "base_model_revision": "e8c3b32edf5434bc2275fc9bab85f82640a19130",
+      "trust_remote_code": false,
+      "anchor_column": "querySentence_prompt",
+      "positive_column": "goldSentence_prompt",
+      "max_seq_length": 384,
+      "hyperparams": {
+        "num_train_epochs": 1,
+        "batch_size": 64,
+        "gradient_accumulation_steps": 1,
+        "learning_rate": 3e-05,
+        "warmup_ratio": 0.1,
+        "weight_decay": 0.0,
+        "max_grad_norm": 1.0
+      },
+      "released_checkpoint": "checkpoint-11705",
+      "other_configs_tried": [
+        {"batch_size": 64, "learning_rate": 2e-05},
+        {"batch_size": 64, "learning_rate": 2e-05, "weight_decay": 0.01},
+        {"batch_size": 32, "learning_rate": 1e-05},
+        {"batch_size": 32, "learning_rate": 3e-05},
+        {"batch_size": 16, "learning_rate": 2e-05, "weight_decay": 0.01}
+      ]
+    },
+    "stella": {
+      "repo_model_key": "stella_en_1.5B_v5",
+      "repo_query_setup": "querySentence_group_s2p_query",
+      "base_model_path": "NovaSearch/stella_en_1.5B_v5",
+      "base_model_revision": "7817065102fd9e1b031fe874e910c01f40b2f001",
+      "trust_remote_code": true,
+      "anchor_column": "querySentence_group_s2p_query",
+      "positive_column": "goldSentence_prompt",
+      "max_seq_length": 1024,
+      "hyperparams": {
+        "num_train_epochs": 1,
+        "batch_size": 16,
+        "gradient_accumulation_steps": 1,
+        "learning_rate": 2e-05,
+        "warmup_ratio": 0.1,
+        "weight_decay": 0.0,
+        "max_grad_norm": 0.5
+      },
+      "released_checkpoint": "checkpoint-46816",
+      "other_configs_tried": [
+        {"batch_size": 16, "learning_rate": 1e-05, "max_grad_norm": 0.5},
+        {"batch_size": 16, "learning_rate": 2e-06},
+        {"batch_size": 16, "learning_rate": 5e-06, "weight_decay": 0.01, "warmup_ratio": 0.05, "max_grad_norm": 0.5},
+        {"batch_size": 8, "learning_rate": 2e-05, "weight_decay": 0.01, "warmup_ratio": 0.05, "max_grad_norm": 0.5},
+        {"batch_size": 4, "learning_rate": 5e-05, "warmup_ratio": 0.05, "_note": "stopped before it finished; not part of the selection"}
+      ]
+    }
+  }
+}
