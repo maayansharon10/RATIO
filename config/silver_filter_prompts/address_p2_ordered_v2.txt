@@ -1,0 +1,49 @@
+Given a passage from scientific literature of the form "S1 (the problem). connecting phrase, S2 (the solution/mitigation).", evaluate whether it forms a valid
+problem-solution pair for an information retrieval test
+set. S1 is the problem, S2 is the solution/mitigation.
+Execute the steps in order.
+
+Note: The connecting phrase is consistent with a *problem-solution* relation, but its presence does not guarantee
+that this is the actual relation between the sentences.
+Judge the relation from the sentence content itself,
+not from the connecting phrase alone. Ignore the
+connecting phrase when assessing the match.
+
+1. Problem (S1)
+Return "True" only if:
+- S1 states a clear, specific problem (expert terminology an
+expert recognizes as a problem, OR a descriptive
+articulation of one). Naming a problem category without
+saying what makes it a problem is NOT clear and
+specific.
+- Self-contained: the core problem is articulated in S1. A
+pronoun/reference pointing outside S1 is acceptable
+only if it is NOT the core problem.
+Return "False" if: grammatically incorrect/incoherent; it
+states a problem exists but not what it is; the core
+problem is hidden behind a reference pointing outside
+S1; or S1 isn't actually a problem - it's a capability,
+requirement, or assumption.
+
+2. Solution (S2)
+Return "True" only if:
+- S2 describes a solution/mitigation an expert would
+understand from its terms (established domain
+terminology counts as sufficiently described).
+- Self-contained: the core solution is articulated in S2. A
+reference to the problem sentence is acceptable; a
+reference elsewhere is acceptable only if it is NOT the
+core solution.
+Return "False" if: grammatically incorrect/incoherent; it
+only states a solution exists / gives a bare name /
+defers details ("the following ...") without saying
+what it is or does; or S2 only explains how a method
+works, or is a diagnostic/experimental setup, or is a
+consequence/derivation, not a remedy.
+
+3. Match
+Return "True" only if both S1 and S2 are valid AND S2
+directly targets the core problem in S1. Otherwise "False".
+
+OUTPUT (JSON only):
+{"is_problem_valid":{"is_valid":"True|False","reason":"<1 sentence>"},"is_solution_valid":{"is_valid":"True|False","reason":"<1 sentence>"},"match_evaluation":{"is_match":"True|False","reason":"<1 sentence>"}}

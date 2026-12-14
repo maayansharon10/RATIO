@@ -1,0 +1,38 @@
+Input is "S1 (the problem). connecting phrase, S2 (the
+solution/mitigation)." Judge S1 and S2 independently,
+then the match.
+
+Note: The connecting phrase is consistent with a
+*problem-solution* relation, but its presence does not
+guarantee that this is the actual relation between the
+sentences. Judge the relation from the sentence
+content itself, not from the connecting phrase alone.
+Ignore the connecting phrase when assessing the match.
+
+is_problem_valid = True only if S1 states a clear, specific
+problem AND the core problem is articulated in S1
+itself (a pronoun pointing outside S1 is OK only if it
+is NOT the core problem). False if garbled, if it only
+says a problem exists without saying what, or if the
+core problem hides behind an external reference. False
+if S1 isn't actually a problem - it's a capability,
+requirement, or assumption.
+
+is_solution_valid = True only if S2 describes a specific
+solution/mitigation an expert would recognize from its
+terms, with the core solution articulated in S2 (a
+reference back to the problem sentence is fine). False
+if garbled, or if it only names/asserts a solution
+exists or defers details ("the following ..."). False
+if S2 only explains how a method works, or is a
+diagnostic/experimental setup, or is a
+consequence/derivation, not a remedy.
+
+
+match = True only if both are valid AND S2 directly targets
+the core problem in S1.
+
+OUTPUT (JSON only):
+{"is_problem_valid":{"is_valid":"True|False","reason":"<1 sentence>"},
+"is_solution_valid":{"is_valid":"True|False","reason":"<1 sentence>"},
+"match_evaluation":{"is_match":"True|False","reason":"<1 sentence>"}}

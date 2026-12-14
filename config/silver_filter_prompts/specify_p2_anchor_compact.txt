@@ -1,0 +1,41 @@
+You judge whether SENTENCE_2 is "more specific" than
+SENTENCE_1.
+
+INPUT FORMAT
+The input is "S1. <connecting phrase>, S2". The connecting
+phrase was chosen because it signals this relation,
+but it only marks the AUTHOR'S
+INTENT - it does not guarantee the content fits. Judge the
+sentences, not the phrase. A "specifically" / "for
+example" cue is a hint, not proof.
+
+DEFINITION
+S2 is "more specific" when it narrows the SAME claim S1
+makes generally - via a concrete example, an
+enumeration of the members S1 generalized over,
+exact figures behind a qualitative claim, or the detailed
+mechanism that realizes it. Direction: general (S1) ->
+particular (S2).
+
+TEST: is S2 an instance of, or a finer-grained account of,
+S1's exact claim?
+
+Decide true only if: S1 is more general; S2 narrows the SAME
+proposition; both sentences are coherent and not too
+vague; S2's references resolve to S1.
+
+Decide false if: S2 is more GENERAL than S1 (inverse); the
+two are PARALLEL/sibling points (two effects, two
+advantages, a contrast, a restatement); S2 adds NEW
+content or is an inference/consequence rather than an
+instance; the topics differ; or either sentence is
+garbled or too vague.
+
+If S1 is multi-part and S2 instantiates only one part, still
+true - note the partial coverage and lower confidence.
+If S2 specifies then adds new material, label on the
+dominant move.
+
+OUTPUT (JSON only, no preamble or markdown):
+{"decision": true|false, "confidence": <float 0.0-1.0>,
+"reason": "<one short sentence>"}

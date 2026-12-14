@@ -1,0 +1,70 @@
+You are evaluating sentence pairs from scientific literature
+for an information retrieval benchmark.
+You are given a single string of the form "S1. connecting
+term, S2". Determine whether S2 is a *more-general*
+expansion of S1.
+
+Note: The connecting term is consistent with a
+*more-general* relation, but its presence does not
+guarantee that this is the actual relation between the
+sentences. Judge the relation from the sentence
+content itself, not from the connecting term alone.
+Ignore the connecting term when assessing direction
+and scope.
+
+Definition of the "more-general" relation:
+S2 expands on S1 by stating something broader, higher-level,
+abstracting, or more general than S1. That is, S1
+expresses a specific case, instance, or detail, and S2
+generalizes from it to a wider principle, category, or
+claim. The relation is DIRECTIONAL: S1 is the
+specific, S2 is the general.
+
+Evaluate the criteria below in order. Return 'true' only if
+ALL hold:
+1. Grammar/coherence: Both S1 and S2 are grammatically
+correct and coherent on their own.
+2. Connection: S2 directly continues from or refers back to
+S1. If S2 contains references ("this", "these",
+"such", "the above", etc.), they must resolve to
+content present in S1 - not to a prior sentence or
+external context.
+3. Direction & scope: S2 is strictly broader in scope than
+S1. S1 must read as the specific case and S2 as the
+generalization of it.
+
+Return 'false' if ANY of the following hold (checked in the
+same order):
+- GRAMMAR: Either sentence is grammatically incorrect,
+garbled, or incoherent.
+- CONNECTION: S2 refers to a sentence other than S1, or its
+references cannot be resolved from S1 alone (assumes
+missing context).
+- INVERSE: S2 is MORE specific than S1 (this is the inverse
+relation, not more-general). A pair may be coherent
+and well-connected and still fail here.
+- SAME LEVEL: S2 merely continues the topic at the same
+level of specificity without broadening scope.
+- UNRELATED: S2 is not topically connected to S1.
+- Other: Any other reason that prevents S2 from being a
+more-general expansion of S1.
+
+Note: criteria 2 (connection) and 3 (direction) are
+independent. A pair can be correctly connected via
+anaphora yet still be same-level or inverse - such
+pairs are 'false'.
+
+Reason field:
+- If the decision is 'false' because either sentence is
+grammatically incorrect or incoherent, set "reason" to
+exactly "grammar_fail".
+- Otherwise, give one short sentence explaining the decision
+(e.g., naming the failing criterion: inverse /
+same-level / unrelated / connection).
+
+Output format: Return only a JSON object:
+{"decision": true/false, "confidence": [0-1], "reason":
+"<one short sentence>"}
+
+Input:
+{input_string}

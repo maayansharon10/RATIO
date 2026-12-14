@@ -1,0 +1,317 @@
+marker,source
+"viewed more generally,",manual
+"more generally,",manual
+"more broadly speaking,",manual
+"more generally speaking,",manual
+"more broadly,",manual
+"This reflects a broader principle,",manual
+"This exemplifies a universal principle,",manual
+"in more general terms,",manual
+This leads to a more general,manual
+"as a generalization,",manual
+generalizing from the above,manual
+This example aligns with a wider principle,manual
+This is a specific instance of the broader phenomenon of,manual
+in a more general sense,llm_generated
+in a more general context,llm_generated
+in broader terms,llm_generated
+at a more general level,llm_generated
+at a higher level of abstraction,llm_generated
+at a higher level of generality,llm_generated
+taking a broader view,llm_generated
+from a broader perspective,llm_generated
+from a more general perspective,llm_generated
+viewed more broadly,llm_generated
+speaking more generally,llm_generated
+speaking more broadly,llm_generated
+generalizing further,llm_generated
+generalizing from this,llm_generated
+to generalize,llm_generated
+to generalize further,llm_generated
+abstracting from this,llm_generated
+abstracting away from,llm_generated
+abstracting further,llm_generated
+beyond this specific case,llm_generated
+beyond this particular case,llm_generated
+on a more general level,llm_generated
+in a more abstract sense,llm_generated
+this generalizes to,llm_generated
+beyond this narrow case,llm_generated
+beyond the specifics,llm_generated
+"generalizing this to a broader claim,",llm_generated
+generalizing this more broadly,llm_generated
+generalizing these observations,llm_generated
+extending this to the general case,llm_generated
+extending this to a broader setting,llm_generated
+extending these results more generally,llm_generated
+extending those findings more broadly,llm_generated
+extending this idea more generally,llm_generated
+extending this idea to a broader context,llm_generated
+extending these ideas more generally,llm_generated
+extending this further to the general case,llm_generated
+extending this further in generality,llm_generated
+extending this observation to the general case,llm_generated
+extending this observation more broadly,llm_generated
+extending these observations more generally,llm_generated
+extending those observations more broadly,llm_generated
+extending this result to the general setting,llm_generated
+extending this result more broadly,llm_generated
+extending these results to a broader class,llm_generated
+extending those results more generally,llm_generated
+extending this argument more generally,llm_generated
+extending this argument to a broader claim,llm_generated
+extending these arguments more broadly,llm_generated
+abstracting this to a more general level,llm_generated
+abstracting this to a broader framework,llm_generated
+abstracting these findings more generally,llm_generated
+abstracting those observations more broadly,llm_generated
+going beyond this to a more general claim,llm_generated
+going beyond this specific case more broadly,llm_generated
+going beyond these specifics to a broader view,llm_generated
+beyond this example to the general case,llm_generated
+beyond this particular example more broadly,llm_generated
+beyond these examples to a broader principle,llm_generated
+stepping back to a more general view,llm_generated
+stepping back to consider more broadly,llm_generated
+"stepping back to the broader picture,",llm_generated
+taking a step back to a more general perspective,llm_generated
+taking a step back to consider more broadly,llm_generated
+in a more general setting,llm_generated
+in the more general case,llm_generated
+in the more general setting,llm_generated
+in more abstract terms,llm_generated
+lifting this to a higher level of generality,llm_generated
+lifting this to a more general framework,llm_generated
+lifting these results to a broader setting,llm_generated
+lifting this result to a more general setting,llm_generated
+lifting this result to a higher level of abstraction,llm_generated
+lifting these results to a broader framework,llm_generated
+lifting those results to a more general level,llm_generated
+this extends more generally to,llm_generated
+this extends to a broader class of,llm_generated
+these results extend more generally to,llm_generated
+those findings extend more broadly to,llm_generated
+in a more general way,llm_generated
+in more generic terms,llm_generated
+expanding on this more generally,llm_generated
+expanding on this to a broader scope,llm_generated
+expanding on these findings more broadly,llm_generated
+expanding on those observations more generally,llm_generated
+expanding this to a more general framework,llm_generated
+expanding this more broadly,llm_generated
+expanding these results more generally,llm_generated
+expanding those findings to a broader context,llm_generated
+"beyond the specifics to a broader principle,",llm_generated
+"beyond these specifics more generally,",llm_generated
+"beyond those specifics to a more general view,",llm_generated
+"This reflects a more general pattern,",llm_generated
+"This suggests more generally that,",llm_generated
+"This exemplifies a more general principle,",llm_generated
+"with greater generality,",llm_generated
+"This demonstrates more generally that,",llm_generated
+"This demonstrates more broadly that,",llm_generated
+"Stepping back to a broader view,",llm_generated
+"Stepping back more generally,",llm_generated
+"by generalizing more broadly,",llm_generated
+These examples align with a broader principle,llm_generated
+by generalizing from that,pattern_expansion
+by generalizing from this,pattern_expansion
+generalizing from that,pattern_expansion
+generalizing from these,pattern_expansion
+generalizing from those,pattern_expansion
+that highlights a more general,pattern_expansion
+that implies a more general,pattern_expansion
+that indicates a more general,pattern_expansion
+that reveals a more general,pattern_expansion
+that suggests a more general,pattern_expansion
+these demonstrate a more general,pattern_expansion
+these highlight a more general,pattern_expansion
+these indicate a more general,pattern_expansion
+these reveal a more general,pattern_expansion
+these suggest a more general,pattern_expansion
+this demonstrates a more general,pattern_expansion
+this highlights a more general,pattern_expansion
+this indicates a more general,pattern_expansion
+this reveals a more general,pattern_expansion
+this suggests a more general,pattern_expansion
+those highlight a more general,pattern_expansion
+those lead to a more general,pattern_expansion
+those reveal a more general,pattern_expansion
+those suggest a more general,pattern_expansion
+to generalize that observation,pattern_expansion
+to generalize these cases,pattern_expansion
+to generalize these examples,pattern_expansion
+to generalize these insights,pattern_expansion
+to generalize these observations,pattern_expansion
+to generalize these results,pattern_expansion
+to generalize this analysis,pattern_expansion
+to generalize this case,pattern_expansion
+to generalize this example,pattern_expansion
+to generalize this finding,pattern_expansion
+to generalize this insight,pattern_expansion
+to generalize this observation,pattern_expansion
+to generalize this result,pattern_expansion
+to generalize those insights,pattern_expansion
+to generalize those observations,pattern_expansion
+to generalize those results,pattern_expansion
+"Put more generally,",llm_generated
+"Stated more generally,",llm_generated
+"Formulated more generally,",llm_generated
+"Rephrased more generally,",llm_generated
+"More abstractly,",llm_generated
+"In full generality,",llm_generated
+"In greater generality,",llm_generated
+"In its most general form,",llm_generated
+"In a more general formulation,",llm_generated
+"At this level of generality,",llm_generated
+A more general statement is,llm_generated
+A more general formulation is,llm_generated
+A more general version is,llm_generated
+A more general result is,llm_generated
+A more general theorem is,llm_generated
+A more general principle is,llm_generated
+A broader formulation is,llm_generated
+The broader principle is,llm_generated
+The more general principle is,llm_generated
+This is a special case of,llm_generated
+This result is a special case of,llm_generated
+This theorem is a special case of,llm_generated
+This lemma is a special case of,llm_generated
+This proposition is a special case of,llm_generated
+This corollary is a special case of,llm_generated
+This observation is a special case of,llm_generated
+This example is a special case of,llm_generated
+This can be seen as a special case of,llm_generated
+This can be viewed as a special case of,llm_generated
+This may be regarded as a special case of,llm_generated
+The preceding case is a special case of,llm_generated
+The preceding example is a special case of,llm_generated
+The preceding result is a special case of,llm_generated
+The above case is a special case of,llm_generated
+The above example is a special case of,llm_generated
+The above result is a special case of,llm_generated
+The foregoing is a special case of,llm_generated
+The scalar case is a special case of,llm_generated
+The one-dimensional case is a special case of,llm_generated
+The finite-dimensional case is a special case of,llm_generated
+This is the scalar case of,llm_generated
+This is the one-dimensional case of,llm_generated
+This is the finite-dimensional case of,llm_generated
+This is an instance of a broader class of,llm_generated
+This observation is an instance of a more general,llm_generated
+This result is an instance of a more general,llm_generated
+This example is an instance of a broader,llm_generated
+This is an example of a more general,llm_generated
+This provides an example of a more general,llm_generated
+This illustrates a more general principle,llm_generated
+This illustrates a broader phenomenon,llm_generated
+This is a manifestation of a more general,llm_generated
+This is one manifestation of a broader,llm_generated
+This is not specific to,llm_generated
+This is not unique to,llm_generated
+This is not restricted to,llm_generated
+This is not limited to,llm_generated
+This result is not specific to,llm_generated
+This observation is not specific to,llm_generated
+This behavior is not specific to,llm_generated
+This phenomenon is not restricted to,llm_generated
+This phenomenon is not limited to,llm_generated
+The argument is not specific to,llm_generated
+The proof is not specific to,llm_generated
+The construction is not limited to,llm_generated
+The conclusion is not limited to,llm_generated
+The same argument applies more generally to,llm_generated
+The same reasoning applies more generally to,llm_generated
+The same proof works more generally for,llm_generated
+The same construction works more generally for,llm_generated
+The same conclusion holds more generally for,llm_generated
+The same result holds more generally for,llm_generated
+The same observation holds more generally for,llm_generated
+The same phenomenon occurs more generally in,llm_generated
+The same pattern appears more generally in,llm_generated
+The same mechanism applies more broadly to,llm_generated
+The same principle applies more broadly to,llm_generated
+"More generally, the same argument applies to",llm_generated
+"More generally, the same reasoning applies to",llm_generated
+"More generally, the same proof works for",llm_generated
+"More generally, the same conclusion holds for",llm_generated
+"More generally, the same result holds for",llm_generated
+"More generally, this holds for",llm_generated
+"More generally, the result holds for",llm_generated
+The argument generalizes to,llm_generated
+The proof generalizes to,llm_generated
+The construction generalizes to,llm_generated
+The result generalizes to,llm_generated
+The observation generalizes to,llm_generated
+The method generalizes to,llm_generated
+The model generalizes to,llm_generated
+This argument generalizes to,llm_generated
+This proof generalizes to,llm_generated
+This construction generalizes to,llm_generated
+This observation generalizes to,llm_generated
+This result generalizes to,llm_generated
+This method generalizes to,llm_generated
+This model generalizes to,llm_generated
+The argument extends more generally to,llm_generated
+The proof extends more generally to,llm_generated
+The construction extends more generally to,llm_generated
+The result extends more generally to,llm_generated
+The observation extends more generally to,llm_generated
+The analysis extends more generally to,llm_generated
+The framework extends more generally to,llm_generated
+The method extends more generally to,llm_generated
+The model extends more generally to,llm_generated
+This argument extends more generally to,llm_generated
+This proof extends more generally to,llm_generated
+This construction extends more generally to,llm_generated
+This observation extends more generally to,llm_generated
+This analysis extends more generally to,llm_generated
+This result extends more generally to,llm_generated
+This idea extends more generally to,llm_generated
+"Passing to the general case,",llm_generated
+"Passing from this special case to the general case,",llm_generated
+"Moving to the general case,",llm_generated
+"Moving from this example to the general case,",llm_generated
+"Moving from this special case to the general case,",llm_generated
+"Moving to a more general setting,",llm_generated
+We now pass to the general case,llm_generated
+We now consider the general case,llm_generated
+We now turn to the general case,llm_generated
+We now state the general case,llm_generated
+We next generalize this observation,llm_generated
+We generalize this observation as follows,llm_generated
+We generalize the preceding result as follows,llm_generated
+We extend this result to a broader class of,llm_generated
+We extend the preceding argument to the general setting,llm_generated
+We extend this construction to a more general setting,llm_generated
+We lift this construction to a more general setting,llm_generated
+We lift the preceding result to a broader framework,llm_generated
+This raises the more general question,llm_generated
+This motivates a more general formulation,llm_generated
+This motivates a more general definition,llm_generated
+This points to a more general principle,llm_generated
+This points toward a more general framework,llm_generated
+This observation points to a broader phenomenon,llm_generated
+The preceding example motivates a more general,llm_generated
+The preceding observation motivates a more general,llm_generated
+The preceding result motivates a more general,llm_generated
+The above example motivates a more general,llm_generated
+The above observation motivates a more general,llm_generated
+The above result motivates a more general,llm_generated
+A natural generalization is,llm_generated
+The natural generalization is,llm_generated
+The natural generalization of this is,llm_generated
+The following generalizes the preceding observation,llm_generated
+The following generalizes the above result,llm_generated
+The following result generalizes this observation,llm_generated
+The following theorem generalizes this result,llm_generated
+The following proposition generalizes the preceding lemma,llm_generated
+The following lemma generalizes the preceding example,llm_generated
+"In the general setting,",llm_generated
+"In a general setting,",llm_generated
+For a more general class of,llm_generated
+For the broader class of,llm_generated
+For a broader class of,llm_generated
+For the general class of,llm_generated
+"In a broader class of cases,",llm_generated
+"In a broader family of models,",llm_generated
