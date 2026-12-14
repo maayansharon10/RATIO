@@ -10,12 +10,14 @@
   <meta property="og:description"
         content="RATIO is a large-scale benchmark for scientific inspiration retrieval, where relevance is defined by three ideation moves: ADDRESS, BROADEN, and SPECIFY."/>
   <meta property="og:url" content="https://maayansharon10.github.io/RATIO/"/>
-  <meta property="og:image" content="https://maayansharon10.github.io/RATIO/static/images/figure2.png"/>
+  <meta property="og:image" content="https://maayansharon10.github.io/RATIO/static/images/og.png"/>
+  <meta property="og:image:width" content="1200"/>
+  <meta property="og:image:height" content="630"/>
       <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="RATIO: A Benchmark for Retrieval Across Typed Ideation Operations in Scientific Literature">
   <meta name="twitter:description"
         content="RATIO is a large-scale benchmark for scientific inspiration retrieval, where relevance is defined by three ideation moves: ADDRESS, BROADEN, and SPECIFY.">
-  <meta name="twitter:image" content="https://maayansharon10.github.io/RATIO/static/images/figure2.png">
+  <meta name="twitter:image" content="https://maayansharon10.github.io/RATIO/static/images/og.png">
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
   <title>RATIO: A Benchmark for Retrieval Across Typed Ideation Operations in Scientific Literature</title>
@@ -43,8 +45,9 @@
       text-align: center;
       font-weight: 600;
     }
-    .content h3 { margin-top: 2.5rem; }
-    .content h4 { margin-top: 1.8rem; }
+    .content h2.sec-title { margin-top: 3.5rem; padding-top: 2rem; border-top: 1px solid #e3e6eb; margin-bottom: 1.25rem; }
+    .content h2.sec-title.first { margin-top: 0; padding-top: 0; border-top: none; }
+    .content h3.sub-title { margin-top: 2rem; margin-bottom: 0.9rem; padding-left: 0.6rem; border-left: 4px solid #2b3a55; }
     figure figcaption, .fig-caption {
       font-size: 0.9rem;
       color: #6a6a6a;
@@ -142,20 +145,6 @@
     .move-row .mr-cand { margin-top: 0.2rem; }
     .stat-label { color: #6a6a6a; font-size: 0.9rem; }
     .key-results .column { padding: 0.75rem 1rem; }
-    .chain { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.4rem; margin: 1.5rem 0 0.5rem; }
-    .chain .node { border-radius: 10px; padding: 0.7rem 0.8rem; max-width: 165px; text-align: center; font-size: 0.95rem; background: #fff; border: 1px solid #d0d5dd; }
-    .chain .node.query { background: #2b3a55; color: #fff; border: none; font-weight: 600; }
-    .chain .step { display: flex; flex-direction: column; align-items: center; min-width: 64px; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.04em; }
-    .chain .step .arr { font-size: 1.4rem; line-height: 1.2rem; font-weight: 400; }
-    .chain .step.broaden { color: #6b3fa0; } .chain .step.specify { color: #b5701a; } .chain .step.address { color: #2c63a8; }
-    .chain-back { text-align: center; color: #6a6a6a; font-size: 0.9rem; margin-bottom: 0.5rem; }
-    .bars { max-width: 640px; margin: 1.25rem auto 0.25rem; }
-    .bars .grp { display: grid; grid-template-columns: 80px 1fr; gap: 0.25rem 0.75rem; align-items: center; margin-bottom: 0.9rem; }
-    .bars .lbl { font-weight: 700; font-size: 0.85rem; grid-row: span 3; }
-    .bars .bar { height: 18px; border-radius: 3px; font-size: 0.75rem; color: #fff; padding-left: 6px; line-height: 18px; }
-    .bars .b0 { background: #b5b5b5; } .bars .b1 { background: #8aa1c1; } .bars .b2 { background: #2b3a55; }
-    .bars .legend { display: flex; gap: 1rem; justify-content: center; font-size: 0.8rem; color: #4a4a4a; }
-    .bars .legend span::before { content: ""; display: inline-block; width: 10px; height: 10px; margin-right: 4px; border-radius: 2px; background: var(--c); }
   </style>
 </head>
 <body>
@@ -231,16 +220,15 @@
         <div class="stat-label">ADDRESS and BROADEN queries whose gold sentence the best system ranks in its top 10</div>
       </div>
     </div>
-    <!-- v5 Figure 2. Export it from Overleaf as static/images/figure2.png, then remove this comment wrapper.
     <img src="static/images/figure2.png" alt="Overview of RATIO" style="width: 100%; max-width: 900px; display: block; margin: 1.5rem auto 0;">
     <p class="fig-caption">
       Overview of <span style="font-variant: small-caps;">Ratio</span>. (1) Authors of scientific papers signal how a
       sentence relates to the one before it with markers such as <em>To address this issue</em>. From these markers, we
       mine query&ndash;gold pairs for three ideation moves, which form a large training set and a test set filtered by
-      a human-calibrated LLM judge. (2) A single retriever receives the query with the move as an instruction. The
-      relevant inspiration differs by move. A sentence on the same topic that realizes none of the moves is irrelevant.
+      a human-calibrated LLM judge. (2) A single retriever (dark bar) receives the query with the move as an
+      instruction. The relevant inspiration differs by move. A sentence on the same topic that realizes none of the
+      moves (dashed) is irrelevant. Examples are illustrative.
     </p>
-    -->
   </div>
 </section>
 
@@ -275,7 +263,7 @@
 <section class="section">
   <div class="container is-max-desktop content has-text-justified">
 
-    <h3 class="title is-4">Ideation what?</h3>
+    <h2 class="title is-3 sec-title first">Ideation what?</h2>
     <p>
       Inspiration often comes from viewing a problem more abstractly. Consider a researcher who studies reward hacking
       in language models trained with reinforcement learning. Zooming out, they may recognize reward hacking as an
@@ -284,22 +272,13 @@
       <b>ideation move</b>.
     </p>
 
-    <div class="chain">
-      <div class="node query">Reward hacking in language models trained with RL</div>
-      <div class="step broaden"><span>BROADEN</span><span class="arr">&rarr;</span></div>
-      <div class="node">Goodhart&rsquo;s law</div>
-      <div class="step specify"><span>SPECIFY</span><span class="arr">&rarr;</span></div>
-      <div class="node">Recommenders that maximize clicks promote clickbait</div>
-      <div class="step address"><span>ADDRESS</span><span class="arr">&rarr;</span></div>
-      <div class="node">Ranking by reading time rather than clicks</div>
-    </div>
-    <div class="chain-back">&#8617; a new idea for reward hacking</div>
+    <img src="static/images/figure1.png" alt="A researcher chains three ideation moves: BROADEN reward hacking to Goodhart's law, SPECIFY it to clickbait recommenders, and ADDRESS that with ranking by reading time, which suggests a new idea for reward hacking" style="width: 100%; max-width: 520px; display: block; margin: 1.25rem auto 0;">
     <p class="fig-caption">
       We study the retrieval of scientific inspirations guided by ideation moves, which zoom out (BROADEN), zoom in
       (SPECIFY), or address a problem (ADDRESS).
     </p>
 
-    <h3 class="title is-4">Standard search ranks by topic, so the papers that suggest a move stay buried</h3>
+    <h3 class="title is-5 sub-title">Standard search ranks by topic, so the papers that suggest a move stay buried</h3>
     <p>
       Most scholarly retrieval benchmarks evaluate topical relevance or whether a document answers a search query.
       These criteria do not distinguish between passages that play different <em>ideation roles</em>. Run the query
@@ -343,7 +322,7 @@
     </div>
 
 
-    <h3 class="title is-4">The <span style="font-variant: small-caps;">Ratio</span> Benchmark</h3>
+    <h2 class="title is-3 sec-title">The <span style="font-variant: small-caps;">Ratio</span> benchmark</h2>
     <p>
       Authors routinely signal how a sentence relates to its predecessor with discourse markers. We exploit this
       to harvest query&ndash;gold pairs directly from full-text papers:
@@ -375,19 +354,17 @@
       whose sentences are added to the candidate pool as hard negatives, removing pool-membership shortcuts.
     </p>
 
-    <!-- v5 Figure 3. Export it from Overleaf as static/images/figure3.png, then remove this comment wrapper.
-    <img src="static/images/figure3.png" alt="Construction of RATIO" style="width: 100%; max-width: 800px; display: block; margin: 1.25rem auto;">
+    <img src="static/images/figure3.png" alt="Construction of RATIO" style="width: 100%; display: block; margin: 1.25rem auto;">
     <p class="fig-caption">
       Construction of <span style="font-variant: small-caps;">Ratio</span>. (1) We build marker lexicons for the three
       moves from four sources, vetted by experts and an LLM. (2) When a validated marker opens a sentence in a full-text
-      paper, we take the preceding sentence as the query and the rest of the marked sentence as the gold sentence.
+      paper, we take the preceding sentence as the query (dark) and the rest of the marked sentence as the gold sentence.
       (3) We construct a temporal split based on publication dates. Within each split, the three moves share one
       candidate pool, which also contains distractors. (4) We filter the test pairs with a human-calibrated LLM judge
       to obtain the silver test set.
     </p>
-    -->
 
-    <h4 class="title is-5">Scale</h4>
+    <h3 class="title is-5 sub-title">Scale</h3>
     <div class="columns has-text-centered">
       <div class="column">
         <div class="stat-number">3.02M</div>
@@ -457,7 +434,7 @@
       the candidate corpus of each split is shared by all relations.
     </p>
 
-    <h4 class="title is-5">Human-calibrated validation</h4>
+    <h3 class="title is-5 sub-title">Human-calibrated validation</h3>
     <p>
       Mined pairs are noisy: a marker can appear even when the query is not understandable on its own or the gold
       sentence realizes the move poorly. Our primary evaluation set is therefore a <b>silver test set</b> of 17,579
@@ -471,7 +448,8 @@
       <b>top-10 retrieved candidates</b> as inspirations (<a href="#human-eval">human evaluation</a>).
     </p>
 
-    <h3 class="title is-4">Off-the-shelf retrievers miss the moves; one fine-tuned retriever learns all three</h3>
+    <h2 class="title is-3 sec-title">Results</h2>
+    <h3 class="title is-5 sub-title">Off-the-shelf retrievers miss the moves; one fine-tuned retriever learns all three</h3>
     <p>
       We fine-tune three dense retrievers (all-mpnet-base-v2, ModernBERT-embed-large, Stella-en-1.5B-v5) with a
       contrastive loss in two settings: a <b>separate retriever per move</b>, and a <b>single retriever for all three
@@ -555,7 +533,7 @@
       for every retriever, setup, and metric, and for the unfiltered test set, are in the paper.
     </p>
 
-    <h4 class="title is-5">LLM reranking adds further gains</h4>
+    <h3 class="title is-5 sub-title">LLM reranking adds further gains</h3>
     <p>
       Reranking adds 11.0 to 15.5 MRR@10 points to every fine-tuned retriever on SPECIFY and ADDRESS. Fine-tuning and
       reranking are complementary: for ModernBERT-embed-large, together they add 29.1 (SPECIFY) and 27.5 (ADDRESS)
@@ -564,13 +542,30 @@
       system uses no LLM.
     </p>
 
-    <h3 class="title is-4">Do retrievers learn the move?</h3>
+    <h3 class="title is-5 sub-title">LLM-generated move sentences</h3>
+    <p>
+      Inspired by HyDE, an LLM (Inkling 2 Mini) first writes a sentence that realizes the requested move, and the
+      retriever searches with the query followed by this sentence. The sentence helps retrievers that miss the move,
+      such as the off-the-shelf ModernBERT-embed-large on ADDRESS (10.2 &rarr; 15.1), but it hurts the fine-tuned
+      SPECIFY retriever (44.1 &rarr; 32.1). Even the best configuration, selected on the test queries, trails the single
+      fine-tuned retriever by 9.6 to 13.0 MRR@10 points. Retraining with the sentence in the input adds at most
+      1.9 points over a control trained without it.
+    </p>
+    <img src="static/images/figure7.png" alt="MRR@10 with and without an LLM-generated move sentence, per retriever and move" style="width: 100%; display: block; margin: 1.25rem auto 0;">
+    <p class="fig-caption">
+      Retrieval with a move sentence generated by an LLM. MRR@10 (%) on the silver queries without (ring) and with
+      (dot) a move sentence generated by Inkling 2 Mini and appended to the query. The last row retrains
+      ModernBERT-embed-large with the sentence in its input; its ring is a control retrained on the same pairs
+      without the sentence.
+    </p>
+
+    <h2 class="title is-3 sec-title">Do retrievers learn the move?</h2>
     <p>
       Relevance in <span style="font-variant: small-caps;">Ratio</span> depends on the requested move. We test whether
       the fine-tuned retrievers learn the move itself or rely on simpler cues. All analyses use ModernBERT-embed-large.
     </p>
 
-    <h4 class="title is-5">Same query, different moves</h4>
+    <h3 class="title is-5 sub-title">Same query, different moves</h3>
     <p>
       We run the single ModernBERT-embed-large retriever on all 17,579 silver
       queries under each move instruction. Each instruction scores best on the queries of its own move, by 22.4 to
@@ -601,7 +596,7 @@
       each move instruction (rows).
     </p>
 
-    <h4 class="title is-5">Learning the move or local coherence?</h4>
+    <h3 class="title is-5 sub-title">Learning the move or local coherence?</h3>
     <p>
       A retriever trained on consecutive sentences could improve by learning how adjacent
       sentences connect. Trained on the same number of consecutive pairs that are not linked by a move marker,
@@ -609,38 +604,26 @@
       MRR@10 points over this baseline, 41% to 73% of the gain from fine-tuning. Every no-move baseline still beats
       the off-the-shelf model, so local coherence helps, but it does not explain the rest of the gain.
     </p>
-    <div class="bars">
-      <div class="grp">
-        <div class="lbl">ADDRESS</div>
-        <div class="bar b0" style="width:20.4%">10.2</div>
-        <div class="bar b1" style="width:36.4%">18.2</div>
-        <div class="bar b2" style="width:49.0%">24.5</div>
-      </div>
-      <div class="grp">
-        <div class="lbl">BROADEN</div>
-        <div class="bar b0" style="width:34.6%">17.3</div>
-        <div class="bar b1" style="width:46.2%">23.1</div>
-        <div class="bar b2" style="width:54.6%">27.3</div>
-      </div>
-      <div class="grp">
-        <div class="lbl">SPECIFY</div>
-        <div class="bar b0" style="width:52.0%">26.0</div>
-        <div class="bar b1" style="width:61.8%">30.9</div>
-        <div class="bar b2" style="width:88.2%">44.1</div>
-      </div>
-      <div class="legend"><span style="--c:#b5b5b5">off-the-shelf</span><span style="--c:#8aa1c1">trained without a move</span><span style="--c:#2b3a55">trained on the move</span></div>
-    </div>
+    <img src="static/images/figure4.png" alt="MRR@10 off the shelf, trained without a move, and trained on the move: ADDRESS 10.2, 18.2, 24.5; BROADEN 17.3, 23.1, 27.3; SPECIFY 26.0, 30.9, 44.1" style="width: 100%; max-width: 480px; display: block; margin: 1.25rem auto 0;">
     <p class="fig-caption">
       Learning the move or local coherence. MRR@10 (%) of ModernBERT-embed-large on the silver queries, off the shelf,
       trained on consecutive sentence pairs without a move, and on as many pairs of the move.
     </p>
 
-    <h4 class="title is-5">Shortcuts</h4>
+    <h3 class="title is-5 sub-title">Ruling out shortcuts</h3>
     <p>
-      <b>Not style.</b> When the pool keeps only gold sentences of the requested move, so that every candidate has
-      that move's style, fine-tuning still adds 14.8 to 22.1 points. <b>Not lexical matching.</b> In all 24
-      comparisons (four cutoffs, three moves, two test sets), the fine-tuned retriever's top-<i>k</i> candidates share
-      fewer words with the query than the baseline's do.
+      The gains could come from two shortcuts instead of the move. We test both and rule them out.
+    </p>
+    <p>
+      <b>Not style.</b> A retriever could spot sentences written in the style of the requested move, such as
+      sentences that describe a method for ADDRESS, and then pick the one closest in topic. We remove this cue by
+      keeping only gold sentences of the requested move in the pool, so every candidate has the right style.
+      Fine-tuning still adds 14.8 to 22.1 MRR@10 points, so style alone does not explain the gains.
+    </p>
+    <p>
+      <b>Not word overlap.</b> A retriever could rank candidates by the words they share with the query. The
+      fine-tuned retriever does the opposite: in all 24 comparisons (four cutoffs, three moves, two test sets), its
+      top-<i>k</i> candidates share fewer words with the query than the baseline's do.
     </p>
 
     <img src="static/images/jaccard_all_groups.png" alt="Query-candidate lexical overlap by relation over retrieval depth" style="width: 100%; max-width: 640px; display: block; margin: 1.25rem auto;">
@@ -650,7 +633,7 @@
       stopword removal and stemming.
     </p>
 
-    <h3 class="title is-4" id="human-eval">Researchers find more useful inspirations after fine-tuning</h3>
+    <h2 class="title is-3 sec-title" id="human-eval">Researchers find more useful inspirations after fine-tuning</h2>
     <p>
       The silver metrics credit only the gold sentence, so other useful sentences in the pool count as wrong. We
       therefore asked researchers to judge the retrieved candidates as inspirations. Five computer science graduate
@@ -741,7 +724,7 @@
       annotations that preferred neither.
     </p>
 
-    <h4 class="title is-5">Inspirations beyond the gold sentence</h4>
+    <h3 class="title is-5 sub-title">Inspirations beyond the gold sentence</h3>
     <p>
       Annotators marked the gold sentence useful in 96.5% of the cases in which it appeared in the fine-tuned top 10,
       which supports the silver labels. Most useful candidates, however, are not the gold sentence. For 64.8% of
@@ -752,7 +735,7 @@
       literature, beyond the sentence that follows the query in its own paper.
     </p>
 
-    <h3 class="title is-4">Do gold-only metrics rank systems correctly?</h3>
+    <h2 class="title is-3 sec-title">Do gold-only metrics rank systems correctly?</h2>
     <p>
       Gold-only metrics underestimate absolute quality, but a benchmark must rank systems correctly. An LLM judge
       labeled all 7,004 query&ndash;candidate pairs in the top 10 of five systems on 100 ADDRESS and 100 BROADEN
