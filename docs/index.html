@@ -336,11 +336,12 @@
       </small>
     </div>
     <p>
-      The author presents the second sentence as a response to the problem stated in the first, so the markers
-      that authors write provide precise distant supervision. Prior work used generic discourse markers, such as
+      These labels are not weak proxies: a marker such as <em>&ldquo;To address this issue,&rdquo;</em> is an
+      explicit, author-asserted judgment by a domain expert that the following statement is a solution direction for
+      the stated problem. Prior work used generic discourse markers, such as
       <em>however</em> and <em>therefore</em>, to classify sentence pairs. We instead use markers of ideation moves
-      for <b>retrieval</b>: the marker is stripped from the input and defines which sentence a retriever should find
-      for a query in a large candidate pool. We start from 3.07M computer science papers published since 2015, of
+      for <b>retrieval</b>: the marker defines which sentence a retriever should find for a query in a large
+      candidate pool. The marker is removed from the gold sentence, and the retriever is told only the move. We start from 3.07M computer science papers published since 2015, of
       which 1.74M have usable full text (about 373M sentences).
     </p>
     <p>
@@ -387,7 +388,8 @@
       <span style="font-variant: small-caps;">Ratio</span> comprises 3,017,476 query&ndash;gold pairs&mdash;2,779,177 SPECIFY, 222,707 ADDRESS, and
       15,592 BROADEN. Splits are <b>temporal</b> to enforce a strict approach against contamination:
       training uses papers from 2015 through September 2025, validation October&ndash;December 2025, and test
-      January&ndash;May 2026, after the public release of every evaluated model. The candidate corpus of each split
+      January 1 to May 5, 2026. Every test paper appeared after the public release of every retriever and reranker
+      we evaluate. The candidate corpus of each split
       is shared by all three relations, so selecting the retrieval operation does not reveal which candidates are
       relevant.
     </p>
@@ -449,7 +451,7 @@
     </p>
 
     <h2 class="title is-3 sec-title">Results</h2>
-    <h3 class="title is-5 sub-title">Off-the-shelf retrievers miss the moves; one fine-tuned retriever learns all three</h3>
+    <h3 class="title is-5 sub-title">Off-the-shelf retrievers miss the moves; fine-tuning helps every model</h3>
     <p>
       We fine-tune three dense retrievers (all-mpnet-base-v2, ModernBERT-embed-large, Stella-en-1.5B-v5) with a
       contrastive loss in two settings: a <b>separate retriever per move</b>, and a <b>single retriever for all three
@@ -465,11 +467,7 @@
       7.7 (BROADEN) MRR@10 points, and some score below BM25; even Qwen3-Embedding-8B with the move instruction stays
       4.3 to 9.9 points below the per-move fine-tuned ModernBERT-embed-large. Fine-tuning ModernBERT-embed-large on one move
       adds 18.1, 14.3, and 10.0 points, which multiplies its MRR@10 by <b>1.7&times;, 2.4&times;, and 1.6&times;</b>.
-      A <b>single retriever trained on all three moves</b> does better still: for every model, it beats the separate
-      retrievers on every move, by 1.0&ndash;2.8 points on SPECIFY, 8.7&ndash;11.9 on ADDRESS, and 10.1&ndash;10.6 on
-      BROADEN. Training with fewer SPECIFY pairs shrinks these gains, so the abundant SPECIFY pairs help the other
-      two moves. Even so, the best retriever ranks the gold sentence in its top 10 for only 51.8% of ADDRESS and 57.4%
-      of BROADEN queries.
+      Of the separate retrievers, the fine-tuned ModernBERT-embed-large is the strongest on every move.
     </p>
 
     <div class="table-container">
@@ -502,25 +500,25 @@
             <td class="has-text-centered">17.3</td>
           </tr>
           <tr>
-            <td>ModernBERT-embed-large &mdash; fine-tuned, one per move</td>
+            <td>ModernBERT-embed-large &mdash; separate retriever per move</td>
             <td class="has-text-centered">44.1</td>
             <td class="has-text-centered">24.5</td>
             <td class="has-text-centered">27.3</td>
           </tr>
           <tr>
-            <td><b>ModernBERT-embed-large &mdash; one retriever for all moves</b></td>
+            <td><b>ModernBERT-embed-large &mdash; single retriever for all moves</b></td>
             <td class="has-text-centered"><b>45.1</b></td>
             <td class="has-text-centered"><b>33.1</b></td>
             <td class="has-text-centered"><b>37.9</b></td>
           </tr>
           <tr>
-            <td>ModernBERT-embed-large &mdash; one per move + GPT-5-mini rerank</td>
+            <td>ModernBERT-embed-large &mdash; separate + GPT-5-mini rerank</td>
             <td class="has-text-centered">55.1</td>
             <td class="has-text-centered">37.7</td>
             <td class="has-text-centered">28.2</td>
           </tr>
           <tr>
-            <td>ModernBERT-embed-large &mdash; all moves + GPT-5-mini rerank</td>
+            <td>ModernBERT-embed-large &mdash; single + GPT-5-mini rerank</td>
             <td class="has-text-centered"><u>55.5</u></td>
             <td class="has-text-centered"><u>40.4</u></td>
             <td class="has-text-centered">33.0</td>
@@ -533,13 +531,25 @@
       for every retriever, setup, and metric, and for the unfiltered test set, are in the paper.
     </p>
 
+    <h3 class="title is-5 sub-title">One retriever for all moves beats a separate retriever per move</h3>
+    <p>
+      For each of the three models, a single retriever trained on all three moves, with the move as an instruction,
+      outperforms the separate retrievers of that model on every move: by 1.0&ndash;2.8 MRR@10 points on SPECIFY,
+      8.7&ndash;11.9 on ADDRESS, and 10.1&ndash;10.6 on BROADEN. The gains are largest on the two moves with far fewer
+      training pairs; training with fewer SPECIFY pairs shrinks them, so the abundant SPECIFY pairs help the other two
+      moves. The single ModernBERT-embed-large is the strongest retriever without reranking on every move. Even so, it
+      ranks the gold sentence in its top 10 for only 51.8% of ADDRESS and 57.4% of BROADEN queries. The task is far
+      from solved.
+    </p>
+
     <h3 class="title is-5 sub-title">LLM reranking adds further gains</h3>
     <p>
       Reranking adds 11.0 to 15.5 MRR@10 points to every fine-tuned retriever on SPECIFY and ADDRESS. Fine-tuning and
       reranking are complementary: for ModernBERT-embed-large, together they add 29.1 (SPECIFY) and 27.5 (ADDRESS)
       points over the baseline, well above either alone. Reranking the single retriever gives the best SPECIFY and
       ADDRESS results, 55.5 and 40.4 MRR@10. On BROADEN, reranking lowers it from 37.9 to 33.0, so the best BROADEN
-      system uses no LLM.
+      system uses no LLM. First-stage recall bounds the gains: the separate fine-tuned ModernBERT-embed-large places
+      the gold sentence in its top 100 for 80.8%, 61.3%, and 57.2% of SPECIFY, ADDRESS, and BROADEN queries.
     </p>
 
     <h3 class="title is-5 sub-title">LLM-generated move sentences</h3>
@@ -618,7 +628,8 @@
       <b>Not style.</b> A retriever could spot sentences written in the style of the requested move, such as
       sentences that describe a method for ADDRESS, and then pick the one closest in topic. We remove this cue by
       keeping only gold sentences of the requested move in the pool, so every candidate has the right style.
-      Fine-tuning still adds 14.8 to 22.1 MRR@10 points, so style alone does not explain the gains.
+      Fine-tuning still adds 22.1, 19.4, and 14.8 MRR@10 points on SPECIFY, ADDRESS, and
+      BROADEN, so style alone does not explain the gains.
     </p>
     <p>
       <b>Not word overlap.</b> A retriever could rank candidates by the words they share with the query. The
