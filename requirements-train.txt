@@ -1,9 +1,18 @@
-# Training stage only (data pipeline: requirements.txt)
+# Training, evaluation, reranking and the silver filter (data pipeline: src/data/s2orc_data/requirements.txt)
 # Pins matter: DDP workarounds in 3_train_models_hpo_ddp.py are
 # specific to these versions (see the script docstring).
+# The released runs used torch 2.6.0+cu124; install the torch build that matches your CUDA.
 torch
 sentence-transformers==5.4.0
 transformers==4.48.2
 accelerate==1.4.0
 datasets
 wandb
+huggingface_hub
+numpy
+pandas
+pyarrow
+# rerank and silver filter; no openai version was recorded for the paper's runs (see src/README.md)
+openai>=1,<2
+# only for late-interaction (ColBERT) models in src/eval/4_evaluate_trained_on_test.py
+pylate

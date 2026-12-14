@@ -31,26 +31,15 @@ training scripts also need `PYTHONPATH=$PWD`.
 
 ### Requirements
 
-Versions used for the released runs are pinned below. Other packages were not pinned.
-
-| package | version | used by |
-|---|---|---|
-| python | 3 | all |
-| torch | 2.6.0+cu124 | train, select |
-| sentence-transformers | 5.4.0 | train, select |
-| transformers | 4.48.2 | train, select |
-| accelerate | 1.4.0 | train |
-| datasets | (not pinned) | train |
-| wandb | (not pinned; imported by `3_train_models_hpo_ddp.py`) | train |
-| huggingface_hub | (not pinned) | data download |
-| numpy, pandas, pyarrow | (not pinned) | all |
-| openai | 1.x (no tested version; see below) | rerank, silver filter |
+Python 3. The packages are in `requirements-train.txt` (`pip install -r requirements-train.txt`). The
+released runs used torch 2.6.0+cu124, sentence-transformers 5.4.0, transformers 4.48.2 and accelerate
+1.4.0; the other packages were not pinned. `pylate` is needed only for late-interaction models.
 
 * `single_train.py` records the versions in `train_run.json` but does not enforce them. The training
   script's DDP workarounds are specific to these versions (see its docstring and
   `requirements-train.txt`).
 * The released runs used 4 NVIDIA L40S GPUs.
-* No `openai` package version is recorded for the paper's runs, so none is given here. The internal
+* No `openai` package version is recorded for the paper's runs, so `requirements-train.txt` allows any 1.x. The internal
   driver behind the GPT-5-mini reranking called the OpenAI Batch REST API directly, without the
   package. These scripts use the official `openai` Python client instead, through calls that exist
   throughout its 1.x versions (`files.create`, `files.content`, `files.delete`, `batches.create`,
@@ -171,7 +160,7 @@ so selection runs the same model code as training. The released `stella_en_1.5B_
 carries copies of that revision's `modeling_qwen.py` and `tokenization_qwen.py` and needs no pin.
 
 The test-set evaluation of the single retrievers (silver queries against the 404,371-sentence test pool)
-is not part of this folder (see "Not included").
+is step 4 with `--single_retriever` (`src/eval/4_evaluate_trained_on_test.py`; see `src/train/TRAINING.md`).
 
 ---
 
@@ -298,8 +287,7 @@ Notes and open questions:
   without the move signal), and the comparisons with them.
 * **Experiments with LLM-generated move sentences:** Inkling 2 Mini generates a sentence that realizes
   the move, which is then used for retrieval.
-* The evaluation of the single retrievers on the silver and unfiltered test sets, and the builder of
-  the first-stage top-100 lists for reranking (see the note in `rerank.py`).
+* The builder of the first-stage top-100 lists for reranking (see the note in `rerank.py`).
 * The training-set filter experiment with Inkling 2 Mini as the judge, and retraining on the filtered
   pairs.
 * The separate per-move retrievers: their training code is `src/train/3_train_models_hpo_ddp.py`.
