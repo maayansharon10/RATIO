@@ -9,6 +9,8 @@ Protocol
               order; raw query and candidate text, no prefix or instruction.
   request     /v1/chat/completions through the Batch API: model gpt-5-mini-2025-08-07, reasoning_effort "medium";
               no response_format, max_completion_tokens, temperature or seed.
+              OpenAI shut down gpt-5-mini-2025-08-07 on December 11, 2026, after the paper's runs. To run the script,
+              pass a model that is still served with --model; its results will differ from the paper's.
   output      JSON {"ranking": [...]}: the final list is the valid, unique indices (1..N, at most 10, in the model's
               order), then the remaining candidates in first-stage order. A reply without a parsable ranking, or one
               stopped at the token limit, is sent once more; if that fails too, the query keeps its first-stage order.
@@ -26,7 +28,8 @@ Note: the code that builds these lists in the paper's setting (silver queries ag
 pool, where the query's own sentence stays in the pool and counts as a wrong hit) is not part of this release.
 
 usage:
-  OPENAI_API_KEY=... python src/rerank/rerank.py run   --lists LISTS.jsonl --dir WORKDIR --label NAME --out results.jsonl
+  OPENAI_API_KEY=... python src/rerank/rerank.py run   --lists LISTS.jsonl --dir WORKDIR --label NAME --out results.jsonl \
+      [--model MODEL_ID]
   python src/rerank/rerank.py results --lists LISTS.jsonl --dir WORKDIR --label NAME --out results.jsonl   (offline)
   python src/rerank/rerank.py score --lists LISTS.jsonl --results results.jsonl --out DIR
 `run` is resumable (run the same command again). `score` writes DIR/ranks.parquet (qid, move, rank_first_stage,
@@ -63,7 +66,7 @@ RELATION = {
     "specify": "the candidate states a MORE SPECIFIC instance, special case or concrete realisation of the research "
                "problem, idea or method described in the query.",
 }
-MODEL = "gpt-5-mini-2025-08-07"
+MODEL = "gpt-5-mini-2025-08-07"  # the paper's reranker; shut down by OpenAI on December 11, 2026
 EFFORT = "medium"
 SETTINGS = {"reranker": "openai-batch", "model": MODEL, "endpoint": OB.ENDPOINT, "completion_window": "24h",
             "body": {"reasoning_effort": EFFORT},
@@ -78,8 +81,8 @@ def user_message(query, cands):
     return "Query: " + query + "\n\n" + "\n".join(f"[{i + 1}] {c}" for i, c in enumerate(cands))
 
 
-def body(r):
-    return {"model": MODEL, "reasoning_effort": EFFORT,
+def body(r, model=MODEL):
+    return {"model": model, "reasoning_effort": EFFORT,
             "messages": [{"role": "system", "content": system_message(r["move"])},
                          {"role": "user", "content": user_message(r["query"], r["cand_text"])}]}
 
@@ -158,10 +161,10 @@ def run(a, offline=False):
         sys.exit(f"{a.out} exists")
     rows = to_send(read_lists(a.lists))
     print(f"{len(rows)} queries have the gold in the first-stage list and are sent", flush=True)
-    reqs = [{"custom_id": r["qid"], "body": body(r)} for r in rows]
-    res, info = OB.drive(reqs, ok=lambda rec: ranking_of(rec) is not None, settings=SETTINGS, workdir=a.dir,
-                         label=a.label, per_file=a.per_file, max_active=a.max_active, poll_seconds=a.poll_seconds,
-                         max_hours=a.max_hours, offline=offline, check_model=MODEL)
+    reqs = [{"custom_id": r["qid"], "body": body(r, a.model)} for r in rows]
+    res, info = OB.drive(reqs, ok=lambda rec: ranking_of(rec) is not None, settings=dict(SETTINGS, model=a.model),
+                         workdir=a.dir, label=a.label, per_file=a.per_file, max_active=a.max_active,
+                         poll_seconds=a.poll_seconds, max_hours=a.max_hours, offline=offline, check_model=a.model)
     with open(a.out + ".tmp", "w") as f:
         for r in rows:
             o = res[r["qid"]]
@@ -247,6 +250,8 @@ def main():
         d.add_argument("--max-active", type=int, default=20)
         d.add_argument("--poll-seconds", type=int, default=300)
         d.add_argument("--max-hours", type=float, default=68)
+        d.add_argument("--model", default=MODEL,
+                       help=f"OpenAI model id (default: the paper's {MODEL}, shut down on December 11, 2026)")
     s = sub.add_parser("score")
     s.add_argument("--lists", required=True)
     s.add_argument("--results", required=True)

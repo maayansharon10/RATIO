@@ -1,148 +1,297 @@
-[![Arxiv](https://img.shields.io/badge/arXiv-2608.27394-red?style=flat-square&logo=arxiv&logoColor=white)](https://arxiv.org/abs/2608.27394)
-[![HF Dataset](https://img.shields.io/badge/%F0%9F%A4%97%20Dataset-RATIO-yellow?style=flat-square)](https://huggingface.co/datasets/maayans/RATIO)
-[![Website](https://img.shields.io/badge/Project-Website-blue?style=flat-square)](https://maayansharon10.github.io/RATIO/)
+# RATIO: additional experiment code
 
-# RATIO: A Benchmark for Retrieval Across Typed Ideation Operations in Scientific Literature
+This page describes the code for these experiments in the RATIO paper:
 
-[Paper](https://arxiv.org/abs/2608.27394) | [Website](https://maayansharon10.github.io/RATIO/) | [Dataset](https://huggingface.co/datasets/maayans/RATIO) | [Models](#-huggingface-repositories)
+| part | folder | paper |
+|---|---|---|
+| single retriever for all three moves (data, training, checkpoint selection) | `src/train/single_*.py` | Appendix "more retrievers" |
+| GPT-5-mini listwise reranking of first-stage top-100 lists | `src/rerank/rerank.py`, `src/rerank/openai_batch.py` | "+ rerank" rows, Appendix "Reranker" |
+| comparison of two reranked systems, query by query | `src/rerank/rr_stats.py` | Appendix "more retrievers", Reranking |
+| bootstrap CIs and paired sign-flip tests | `src/eval/significance.py` | used by the above |
+| LLM silver filter (two judging prompts per move) | `src/silver_filter/silver_filter.py`, `config/silver_filter_prompts/` | "Silver set construction", judge appendix |
+
+## Layout and setup
+
+The files sit in the repository root, next to the existing files:
+
+```
+config/models/configModel_cs2_qt5.json     (existing)
+config/move_instructions.json              (this release)
+config/single_retriever.json               (this release)
+config/silver_filter_prompts/*.txt         (this release)
+src/train/3_train_models_hpo_ddp.py        (existing; imported, not modified)
+src/train/single_{common,data,train,select}.py
+src/rerank/{rerank,openai_batch,rr_stats}.py
+src/eval/significance.py
+src/silver_filter/silver_filter.py
+```
+
+Run all commands from the repository root. The scripts add the root to `sys.path` themselves, and the
+training scripts also need `PYTHONPATH=$PWD`.
+
+### Requirements
+
+Python 3. The packages are in `requirements-train.txt` (`pip install -r requirements-train.txt`). The
+released runs used torch 2.6.0+cu124, sentence-transformers 5.4.0, transformers 4.48.2 and accelerate
+1.4.0; the other packages were not pinned. `pylate` is needed only for late-interaction models.
+
+* `single_train.py` records the versions in `train_run.json` but does not enforce them. The training
+  script's DDP workarounds are specific to these versions (see its docstring and
+  `requirements-train.txt`).
+* The released runs used 4 NVIDIA L40S GPUs.
+* No `openai` package version is recorded for the paper's runs, so `requirements-train.txt` allows any 1.x. The internal
+  driver behind the GPT-5-mini reranking called the OpenAI Batch REST API directly, without the
+  package. These scripts use the official `openai` Python client instead, through calls that exist
+  throughout its 1.x versions (`files.create`, `files.content`, `files.delete`, `batches.create`,
+  `batches.retrieve`, `batches.list`, `models.retrieve`). They have not been run with any particular
+  version.
+
+### Data
+
+All inputs come from the Hugging Face dataset [`maayans/RATIO`](https://huggingface.co/datasets/maayans/RATIO),
+revision `7fcd22bf33b41ab6ff7b04b656a94b31421a8a45` (pinned in `config/single_retriever.json`). The
+dataset folder `data/` holds `<config>/<split>.parquet`:
+
+* configs `address`, `broaden`, `specify`: splits `train`, `validation`, `test`, `silver`
+* config `candidates`: splits `train`, `validation`, `test`
+
+Columns read by this code:
+
+| script | file(s) | columns |
+|---|---|---|
+| `single_data.py` | `<move>/train`, `<move>/validation` | `corpusid`, `queryTerm_group`, `querySentence`, `goldSentence` |
+| `single_data.py`, `single_select.py` | `candidates/validation` | `querySentence`, `goldSentence` (data), `goldSentence` (select) |
+| `silver_filter.py` | e.g. `<move>/test` | `querySentence`, `queryTerm`, `goldSentence`, and `query_term_gold` where present |
+
+Without `--data-dir`, `single_data.py` and `single_select.py` download the pinned revision with
+`huggingface_hub.snapshot_download`. With `--data-dir`, they use a local folder that holds
+`<config>/<split>.parquet`.
 
 ---
 
-## What is RATIO?
+## 1. Single retriever for all three moves
 
-RATIO (**R**etrieval **A**cross **T**yped **I**deation **O**perations) is a large-scale benchmark for **scientific inspiration retrieval**, where relevance is defined by the *ideation move* a retrieved statement enables, rather than by topical similarity. It defines three ideation moves:
+One retriever is trained on the pairs of all three moves. Each query carries its move's instruction
+(`config/move_instructions.json`) inside the model's query prefix:
 
-- **ADDRESS** — retrieve potential approaches for a problem stated in the query.
-- **BROADEN** — retrieve a more general formulation of the query.
-- **SPECIFY** — retrieve a concrete instantiation of the query.
+| `--model` | base model (revision) | query text | document text | max_seq_length |
+|---|---|---|---|---|
+| `modernbert` | `lightonai/modernbert-embed-large` (95a19bf) | `search_query: Instruct: <instruction>\nQuery: <query>` | `search_document: <sentence>` | 512 |
+| `mpnet` | `sentence-transformers/all-mpnet-base-v2` (e8c3b32) | `query: Instruct: <instruction>\nQuery: <query>` | `document: <sentence>` | 384 |
+| `stella` | `NovaSearch/stella_en_1.5B_v5` (7817065, `trust_remote_code`) | `Instruct: <instruction>\nQuery: <query>` | `document: <sentence>` | 1024 |
 
-RATIO is built from discourse markers in 1.1M full-text computer science papers, such as "To address this issue" or "More generally", which correspond to the three moves. When a marker opens a sentence, the preceding sentence becomes the query and the rest of the marked sentence becomes the gold sentence, which yields 3M query–gold pairs. Prior work used generic discourse markers, such as *however* and *therefore*, to classify sentence pairs. We instead use markers of ideation moves for *retrieval*, where the marker defines which sentence a retriever should find for a query in a large candidate pool.
+### The three released configurations (`config/single_retriever.json`)
 
-Each query has a single gold sentence. Within each split, the three moves share one candidate pool, which also contains distractor sentences. The benchmark uses a temporal split: training pairs come from papers published from 2015 to September 2025, validation pairs from October to December 2025, and test pairs from January 1 to May 5, 2026. Every test paper also appeared after the public release of every retriever and reranker we evaluate.
+All three use:
+* 1 epoch over 2,996,725 pairs: ADDRESS all 195,605; BROADEN's 13,687 pairs upsampled to 195,605;
+  SPECIFY all 2,605,515.
+* 4 GPUs, `MultipleNegativesRankingLoss` gathered across GPUs, NO_DUPLICATES batches.
+* bf16, linear schedule, warmup ratio 0.1, trainer seed 42.
+* A checkpoint every 1/8 epoch, selected by the mean validation MRR@10 over the three moves.
 
-Each move also has a **silver test set**: a higher-precision subset of the test split, filtered by a human-calibrated LLM judge (GPT-5.4, two prompts per move; a pair is kept only if both prompts accept it). It is the primary evaluation set.
+| model | per-GPU batch (in-batch candidates) | lr | weight decay | max grad norm | released checkpoint | mean val MRR@10 |
+|---|---|---|---|---|---|---|
+| ModernBERT-embed-large | 24 (96) | 3e-5 | 0 | 1.0 | `checkpoint-31208` | 35.07 |
+| all-mpnet-base-v2 | 64 (256) | 3e-5 | 0 | 1.0 | `checkpoint-11705` | 29.75 |
+| Stella-en-1.5B-v5 | 16 (64) | 2e-5 | 0 | 0.5 | `checkpoint-46816` | 32.72 |
 
-Full details, dataset statistics, and experimental results are in the [paper](https://arxiv.org/abs/2608.27394).
+* For all-mpnet and Stella, five other configurations were also trained and scored
+  (`other_configs_tried` in the config). The one above won the selection.
+* ModernBERT was trained with one configuration.
 
+The released checkpoints are on Hugging Face as `maayans/modernbert-embed-large__ratio-all`,
+`maayans/all-mpnet-base-v2__ratio-all` and `maayans/stella_en_1.5B_v5__ratio-all`.
 
-https://github.com/user-attachments/assets/6c6f01cc-487b-4e9b-a6be-048ca731bafe
+### Step 1: data
 
-## 🤗 HuggingFace Repositories
-
-### Dataset
-
-| Resource | Description | Status |
-| --- | --- | --- |
-| [maayans/RATIO](https://huggingface.co/datasets/maayans/RATIO) | The full benchmark: `address` / `broaden` / `specify` query–gold pairs + shared `candidates` corpus. Each relation config has `train` / `validation` / `test` splits plus a `silver` split (the human-calibrated higher-precision test set) | ✅ Public |
-
-### Models
-
-**Recommended: one retriever for all three moves.** Each single retriever is fine-tuned on the pairs of all three moves, and the move is given as an instruction at the start of each query. For every base model, the single retriever outperforms the separate per-move retrievers on every move. The single ModernBERT-embed-large is the strongest retriever without reranking on every move.
-
-| Model | Checkpoint | Query input | Document input | max_seq_length |
-| --- | --- | --- | --- | --- |
-| ModernBERT-embed-large (**recommended**) | [`maayans/modernbert-embed-large__ratio-all`](https://huggingface.co/maayans/modernbert-embed-large__ratio-all) | `search_query: Instruct: <move instruction>\nQuery: <text>` | `search_document: <text>` | 512 |
-| Stella-en-1.5B-v5 | [`maayans/stella_en_1.5B_v5__ratio-all`](https://huggingface.co/maayans/stella_en_1.5B_v5__ratio-all) | `Instruct: <move instruction>\nQuery: <text>` | `document: <text>` | 512 (trained at 1024) |
-| all-mpnet-base-v2 | [`maayans/all-mpnet-base-v2__ratio-all`](https://huggingface.co/maayans/all-mpnet-base-v2__ratio-all) | `query: Instruct: <move instruction>\nQuery: <text>` | `document: <text>` | 384 |
-
-`\n` is a newline. The move instructions (Appendix C of the paper):
-
-- **Address:** Given a scientific statement describing a research problem or limitation, retrieve a passage that addresses, solves, or mitigates that problem.
-- **Broaden:** Given a specific scientific statement, retrieve a passage that generalizes it into a broader claim, principle, or framing.
-- **Specify:** Given a general scientific statement, retrieve a passage that makes it more concrete through a specific instance, detail, or special case.
-
-```python
-from sentence_transformers import SentenceTransformer
-
-model = SentenceTransformer("maayans/modernbert-embed-large__ratio-all")
-model.max_seq_length = 512
-
-INSTRUCTIONS = {
-    "address": "Given a scientific statement describing a research problem or limitation, retrieve a passage that addresses, solves, or mitigates that problem.",
-    "broaden": "Given a specific scientific statement, retrieve a passage that generalizes it into a broader claim, principle, or framing.",
-    "specify": "Given a general scientific statement, retrieve a passage that makes it more concrete through a specific instance, detail, or special case.",
-}
-
-def query_input(sentence, move):
-    return f"search_query: Instruct: {INSTRUCTIONS[move]}\nQuery: {sentence}"
-
-query = "Policies exploit flaws in their reward model."
-documents = [
-    "We penalize the policy with an ensemble of reward models to limit over-optimization.",
-    "When a measure becomes a target, it ceases to be a good measure.",
-    "Recommender systems that maximize clicks end up promoting clickbait.",
-]
-doc_emb = model.encode(["search_document: " + d for d in documents])
-for move in INSTRUCTIONS:
-    scores = model.similarity(model.encode([query_input(query, move)]), doc_emb)[0]
-    print(move, documents[int(scores.argmax())])
+```
+python src/train/single_data.py --model modernbert|mpnet|stella --out DIR [--data-dir RATIO_DATA_DIR] [--config config/single_retriever.json]
 ```
 
-The example sentences are illustrative. Stella needs `trust_remote_code=True`. See each model card for the other base models.
+* `--out` must not exist yet.
+* Writes `DIR/train_multi.parquet`, `DIR/val_multi.parquet` and `DIR/data_info.json`.
+* Validation queries: ADDRESS 13,082, BROADEN 495, and SPECIFY 10,000 (a sample of 79,583, seed 0).
+  Each query is mapped to its gold sentence's row in `candidates/validation`.
+* The script stops if any count differs from the `expected_*` values in the config.
 
-**Separate per-move retrievers.** These are the nine checkpoints of the first release: one per base model and move, the "Tuned" rows of Table 1. Each expects the input format it was trained with.
+### Step 2: training
 
-| Model | Checkpoints |
-| --- | --- |
-| ModernBERT-embed-large | [ADDRESS](https://huggingface.co/maayans/modernbert-embed-large__ratio-address) · [BROADEN](https://huggingface.co/maayans/modernbert-embed-large__ratio-broaden) · [SPECIFY](https://huggingface.co/maayans/modernbert-embed-large__ratio-specify) |
-| stella_en_1.5B_v5 | [ADDRESS](https://huggingface.co/maayans/stella_en_1.5B_v5__ratio-address) · [BROADEN](https://huggingface.co/maayans/stella_en_1.5B_v5__ratio-broaden) · [SPECIFY](https://huggingface.co/maayans/stella_en_1.5B_v5__ratio-specify) |
-| all-mpnet-base-v2 | [ADDRESS](https://huggingface.co/maayans/all-mpnet-base-v2__ratio-address) · [BROADEN](https://huggingface.co/maayans/all-mpnet-base-v2__ratio-broaden) · [SPECIFY](https://huggingface.co/maayans/all-mpnet-base-v2__ratio-specify) |
+```
+WANDB_MODE=disabled PYTHONPATH=$PWD torchrun --nproc_per_node=4 src/train/single_train.py \
+    --model modernbert|mpnet|stella --data DIR --out RUN_DIR [--config config/single_retriever.json] [--max-train-rows N]
+```
 
-> **Input prefixes.** Each checkpoint expects the input format it was trained with:
-> `all-mpnet-base-v2` — `query: ` / `document: ` · `modernbert-embed-large` — `search_query: ` / `search_document: ` · `stella_en_1.5B_v5` — built-in `s2p_query` prompt on queries (`prompt_name="s2p_query"`), `document: ` on documents.
-> See each model card for a ready-to-use snippet.
+* `--data` is the output folder of step 1 for the same `--model`.
+* `--max-train-rows N` is for smoke tests only. It uses N random pairs plus the longest batch.
+* The script calls `train_model()` of `src/train/3_train_models_hpo_ddp.py` once, unchanged. It replaces
+  the model loader and the checkpoint and logging arguments (see the script's docstring).
+* Writes `RUN_DIR/checkpoint-<step>/` (weights only after training ends), the final model in `RUN_DIR`,
+  and `RUN_DIR/train_run.json`.
+* With a GPU count other than 4, the run continues with a warning, but the number of in-batch candidates
+  then differs from the released runs.
+* `3_train_models_hpo_ddp.py` imports `src/model_utils.py` and `src/dataset_utils.py`, which are not
+  in the public repository. `single_common.py` registers minimal stand-ins when they are missing.
 
-## Results
+### Step 3: checkpoint selection
 
-MRR@10 (%) on the silver test set (17,579 queries, each ranked against the full test pool of 404,371 sentences), from Table 1 of the paper. *Single*: one retriever for all moves, with the move as an instruction. *Separate*: one retriever per move.
+```
+PYTHONPATH=$PWD python src/train/single_select.py --model modernbert|mpnet|stella --data DIR \
+    --runs RUN_DIR [RUN_DIR ...] --out selection.json [--gpus 1] [--batch-size 128] [--data-dir RATIO_DATA_DIR] [--config ...]
+```
 
-| Base model | Setup | Specify | Address | Broaden |
-| --- | --- | ---: | ---: | ---: |
-| ModernBERT-embed-large | **Single** | **45.1** | **33.1** | **37.9** |
-| ModernBERT-embed-large | Separate | 44.1 | 24.5 | 27.3 |
-| Stella-en-1.5B-v5 | Single | 43.8 | 32.1 | 31.0 |
-| Stella-en-1.5B-v5 | Separate | 41.0 | 20.3 | 20.9 |
-| all-mpnet-base-v2 | Single | 38.6 | 27.4 | 32.3 |
-| all-mpnet-base-v2 | Separate | 37.0 | 18.7 | 21.8 |
-| BM25 (unigram) | – | 17.6 | 8.3 | 10.9 |
+* Every `checkpoint-*` of every run, then the final model, is scored:
+  * load in fp32 with a 512-token cap;
+  * encode the 361,172-sentence validation pool (`candidates/validation`) and the validation queries;
+  * compute exact cosine MRR@10 per move.
+* Scores are cached in `RUN_DIR/val_scores.json`, so a rerun scores only new candidates.
+* The candidate with the highest unweighted mean of the three moves wins. Ties go to the earliest run
+  **in the order given**, then the earliest checkpoint. To reproduce the released selection, give the
+  runs in this order:
+  * mpnet: `b64-lr2e-5 b64-lr2e-5-wd.01 b64-lr3e-5 b32-lr1e-5 b32-lr3e-5 b16-lr2e-5-wd.01`
+  * Stella: `b16-lr2e-5-mgn.5 b16-lr1e-5-mgn.5 b16-lr2e-6 b16-lr5e-6-wd.01-wu.05-mgn.5 b8-lr2e-5-wd.01-wu.05-mgn.5`
+  * Stella `b4-lr5e-5-wu.05` did not finish and was not part of the selection.
+* Writes `selection.json`, which must not exist yet.
 
-Even the best single retriever ranks the gold sentence in its top 10 for only 51.8% of Address and 57.4% of Broaden queries. See the paper for Recall@k, MRR@100, GPT-5-mini reranking, and more baselines.
+**Stella checkpoints and remote code.** A saved Stella checkpoint points to `NovaSearch/stella_en_1.5B_v5`
+for its model code. Without a pin, transformers would fetch that code from the Hub at the default
+branch. `single_select.py` therefore loads Stella checkpoints with `code_revision` set to the base
+model's pinned revision in `config/single_retriever.json` (`7817065102fd9e1b031fe874e910c01f40b2f001`),
+so selection runs the same model code as training. The released `stella_en_1.5B_v5__ratio-all`
+carries copies of that revision's `modeling_qwen.py` and `tokenization_qwen.py` and needs no pin.
+
+The test-set evaluation of the single retrievers (silver queries against the 404,371-sentence test pool)
+is step 4 with `--single_retriever` (`src/eval/4_evaluate_trained_on_test.py`; see `src/train/TRAINING.md`).
 
 ---
 
-## 💻 Using Our Code
+## 2. LLM reranking (GPT-5-mini)
 
-The `src/` directory is organized into three stages, each with its own README and bash run scripts so you can reproduce the full pipeline locally:
+`src/rerank/rerank.py` reranks first-stage top-100 lists with `gpt-5-mini-2025-08-07` through the OpenAI
+Batch API (`/v1/chat/completions`, 24 h window). The request settings and the prompt (system message
+from `SYSTEM_TEMPLATE` and `RELATION`; user message `Query: …` plus the numbered candidates) are
+documented at the top of the file:
 
-- **`src/data/`** — the dataset construction pipeline: marker lexicon construction, corpus mining from full-text papers, filtering, and the temporal split. Run these to build RATIO from scratch.
-- **`src/train/`** — relation-specific contrastive fine-tuning of the retrievers. Run these to reproduce the fine-tuned checkpoints for each ideation move.
-- **`src/eval/`** — retrieval evaluation and the LLM-judge top-k candidate validation used to build the silver test sets.
+* reasoning effort medium;
+* no `response_format`, `max_completion_tokens`, temperature or seed;
+* only queries whose gold is in the top 100 are sent;
+* a reply that cannot be parsed, or that stops at the token limit, is retried once.
 
-See the README in each folder for setup, arguments, and the exact commands to run each step.
+OpenAI shut down `gpt-5-mini-2025-08-07` on December 11, 2026, after the paper's runs, so the script no longer
+runs with its default model. `--model MODEL_ID` sends the requests to another model; its results will differ
+from the paper's.
 
-The code added for the arXiv v2 revision, with its setup and commands, is described in [`src/README.md`](src/README.md): the single retriever for all three moves (`src/train/single_*.py`, `config/single_retriever.json`, `config/move_instructions.json`), GPT-5-mini listwise reranking (`src/rerank/`), the significance tests (`src/eval/significance.py`), and the LLM silver filter with its prompts (`src/silver_filter/`, `config/silver_filter_prompts/`). The marker lexicon, split into one file per move, is in [`data/lexicons/`](data/lexicons/).
+**Authentication.** Set `OPENAI_API_KEY` in the environment. The official `openai` client reads it.
+The code never reads a key from a file, and never prints or stores it.
 
-You are welcome to use RATIO to study scientific ideation, train and evaluate retrievers, or for any other purpose. Please cite our paper as described [below](#citation).
+**Input** `LISTS.jsonl`, one line per query:
 
-> 🚧 **This repository is still under construction.** We are actively cleaning and documenting the pipeline. If anything is unclear or missing, you are welcome to [open an issue](https://github.com/maayansharon10/RATIO/issues) or contact the authors for additional details.
-
-## Citation
-
-If you use this code or data in your research, please cite our paper:
-
-```bibtex
-@misc{sharon2026ratiobenchmarkretrievaltyped,
-      title={RATIO: A Benchmark for Retrieval Across Typed Ideation Operations in Scientific Literature}, 
-      author={Maayan Sharon and Tom Hope},
-      year={2026},
-      eprint={2608.27394},
-      archivePrefix={arXiv},
-      primaryClass={cs.CL},
-      url={https://arxiv.org/abs/2608.27394}, 
-}
+```
+{"qid": "...", "move": "address|broaden|specify", "query": "<query sentence>",
+ "cand_text": ["<candidate 1>", ..., "<candidate 100>"],
+ "gold_pos": [3], "rank_first_stage": 3, "own_in_list": false}
 ```
 
-## Paper's Authors
+* `gold_pos` holds the 1-based positions of the gold sentence (and its exact text copies), or `[]`.
+* `rank_first_stage` must equal `min(gold_pos)`, or be `null` if the gold is absent.
 
-- [Maayan Sharon](https://github.com/maayansharon10/maayansharon10)
-- [Tom Hope](https://tomhoper.github.io/)
+The code that builds these lists in the paper's setting is not included. In that setting,
+the silver queries are ranked against the test pool, and the query's own sentence stays in the pool,
+ranked first, and counts as a wrong hit.
+
+**Commands**
+
+```
+OPENAI_API_KEY=... python src/rerank/rerank.py run --lists LISTS.jsonl --dir WORKDIR --label NAME --out results.jsonl \
+    [--per-file 1500] [--max-active 20] [--poll-seconds 300] [--max-hours 68]
+python src/rerank/rerank.py results --lists LISTS.jsonl --dir WORKDIR --label NAME --out results.jsonl   (same flags; offline)
+python src/rerank/rerank.py score --lists LISTS.jsonl --results results.jsonl --out DIR
+```
+
+* `run` is resumable: run the same command again. Exit code 3 means time ran out (`--max-hours`)
+  while batches were still running.
+* `WORKDIR` keeps every round's input files, `state.json` and downloaded outputs. Batches are tagged
+  in their metadata so that a rerun never pays for the same requests twice. At the end, the run's files
+  are deleted from OpenAI's file storage; the local copies stay.
+* Only one drive may use a `WORKDIR` at a time (`WORKDIR/lock.json`). If a drive was killed, remove that
+  file by hand.
+* `results` rebuilds `results.jsonl` from the downloaded files, with no API calls.
+* `score` writes:
+  * `DIR/ranks.parquet` (`qid`, `move`, `rank_first_stage`, `rank_reranked`);
+  * `DIR/rerank.json`: R@1, R@10 and MRR@10 per move before and after reranking, plus counts of
+    retries, unparsed replies and invalid indices.
+
+### Comparing two reranked systems
+
+```
+python src/rerank/rr_stats.py --pair NAME=A_DIR,B_DIR [--pair ...] --out DIR [--seed 0]
+```
+
+* `A_DIR` and `B_DIR` are `rerank.py score` folders for the same queries, in the same order, reranked
+  with the same settings. Example: single retriever vs separate retrievers.
+* For each move the script reports reranked R@1, R@10 and MRR@10, and A minus B on per-query RR@10 with
+  a bootstrap 95% CI and a paired sign-flip p.
+* Writes `DIR/results.json` and `DIR/results.md`.
+
+## 3. Significance tests
+
+```
+python src/eval/significance.py --ranks RANKS.parquet|.csv --systems A B [C ...] \
+    --test A,B,MOVE [--test ...] --out DIR [--seed 0]
+```
+
+* `RANKS` has one row per query, with columns `qid`, `move` and `rank_<system>` (rank of the first
+  gold; values above 10, NaN or inf count as not found).
+* For example, a `rerank.py score` `ranks.parquet` works with `--systems first_stage reranked`.
+* Output:
+  * MRR@10 with a percentile bootstrap 95% CI (10,000 resamples) per system and move;
+  * for each test: the difference, its CI, better/worse/tied counts, and a two-sided paired sign-flip
+    permutation p (10,000 permutations).
+* p-values are raw. No correction for multiple comparisons is applied.
+
+## 4. Silver filter (GPT-5.4 judge)
+
+Each move has two judging prompts (`config/silver_filter_prompts/`). A pair is kept only if both
+accept it.
+
+* The judge sees `querySentence. discourse-marker, goldSentence`: the dataset's `query_term_gold` column
+  where present, else it is built from `querySentence`, `queryTerm` and `goldSentence`.
+* The prompt goes in the system message, and the string goes in the user message.
+* Request settings: reasoning effort medium, verbosity low, `response_format` `json_object`, Batch API.
+
+```
+OPENAI_API_KEY=... python src/silver_filter/silver_filter.py run --move address|broaden|specify \
+    --pairs PAIRS.parquet --model GPT_5_4_MODEL_ID --dir WORKDIR --label NAME --out DIR \
+    [--per-file 1500] [--max-active 20] [--poll-seconds 300] [--max-hours 68]
+python src/silver_filter/silver_filter.py results ...   (same arguments; offline, from the downloaded files)
+```
+
+* `PAIRS.parquet` is for example `data/<move>/test.parquet`. Items are identified by their row number.
+* Writes:
+  * `DIR/decisions.parquet`: one row per item and prompt, with decision, parse status, retry flag and
+    the raw answer;
+  * `DIR/accepted.parquet`: `row`, `accept_both`;
+  * `DIR/summary.json`.
+* A reply that cannot be parsed after the retry counts as a rejection and is counted.
+
+Notes and open questions:
+* The paper's silver set was built with GPT-5.4. The released prompts are byte-identical to the ones
+  used. This driver was not used for the paper's run, and it has not been run on GPT-5.4.
+* Pass the GPT-5.4 model id with `--model`.
+* The requests use JSON output (`json_object`), and the trailing `Input:\n{input_string}` of the two BROADEN
+  prompts is removed from the system message, since the input is the user message. Neither choice has been
+  checked against the requests of the paper's run.
+* The paper's SPECIFY silver set judged a 10K sample of test pairs, stratified by marker. The code for
+  that sampling is not included.
+
+---
+
+## Not included
+
+* **No-move baselines:** retrievers trained or evaluated without the move (no instruction, or one model
+  without the move signal), and the comparisons with them.
+* **Experiments with LLM-generated move sentences:** Inkling 2 Mini generates a sentence that realizes
+  the move, which is then used for retrieval.
+* The builder of the first-stage top-100 lists for reranking (see the note in `rerank.py`).
+* The training-set filter experiment with Inkling 2 Mini as the judge, and retraining on the filtered
+  pairs.
+* The separate per-move retrievers: their training code is `src/train/3_train_models_hpo_ddp.py`.
