@@ -9,19 +9,18 @@ A pair is kept only if BOTH prompts of its move accept it (both_accept below).
 
 Judge input: the string "querySentence. discourse-marker, goldSentence", i.e. the dataset's query_term_gold column
 where it is present and non-empty, else query.rstrip('.') + '. ' + queryTerm.strip() + ' ' + gold (filter_input).
-Request: the judging prompt in the system message, the input string in the user message. The two BROADEN prompts end
-with "Input:\\n{input_string}"; that line is removed from the system message, since the input is the user message
-(system_message). This has not been checked against the paper's GPT-5.4 requests.
-Model call: GPT-5.4 through the OpenAI Batch API, reasoning effort medium, low verbosity, JSON output
-(response_format json_object). The exact GPT-5.4 model id, and whether the paper's calls used json_object or a
-JSON schema, are not recorded in the code this release was cleaned from; give the model id with --model.
+Request: the judging prompt in the system message, the input string in the user message, the same for all moves.
+The prompts are the texts of the paper's requests; in those requests the two BROADEN prompts also ended with an
+unfilled "Input:\\n{input_string}" line, which is dropped here.
+Model call: "gpt-5.4" (the paper's model id) through the OpenAI Batch API, reasoning effort medium, low verbosity,
+JSON output (response_format json_object), as in the paper's requests.
 Decision per prompt: ADDRESS prompts -> match_evaluation.is_match; BROADEN and SPECIFY prompts -> decision
 (true/false, also accepted as the strings "True"/"False"). A reply that cannot be parsed is sent once more; if it
 still cannot be parsed, it counts as a rejection (counted in the summary).
 
 usage:
   OPENAI_API_KEY=... python src/silver_filter/silver_filter.py run --move address --pairs PAIRS.parquet \
-      --model GPT_5_4_MODEL_ID --dir WORKDIR --label NAME --out DIR
+      [--model gpt-5.4] --dir WORKDIR --label NAME --out DIR
   python src/silver_filter/silver_filter.py results ... (same arguments; rebuilds DIR from the downloaded files)
 PAIRS.parquet: e.g. data/<move>/test.parquet of maayans/RATIO (columns querySentence, queryTerm, goldSentence and,
 where present, query_term_gold). Items are identified by their row in PAIRS.parquet.
@@ -52,14 +51,9 @@ def load_prompt(name):
 
 
 def system_message(prompt):
-    """The judging prompt without its trailing "Input:\\n{input_string}" (BROADEN prompts); the input is the user message."""
-    s = prompt.rstrip()
-    if s.endswith("{input_string}"):
-        s = s[: -len("{input_string}")].rstrip()
-        assert s.endswith("Input:"), s[-40:]
-        s = s[: -len("Input:")].rstrip()
-    assert "{input_string}" not in s
-    return s
+    """The judging prompt as the system message; the input string is the user message."""
+    assert "{input_string}" not in prompt
+    return prompt.rstrip()
 
 
 def filter_input(df):
@@ -173,7 +167,7 @@ def main():
         d = sub.add_parser(name)
         d.add_argument("--move", choices=sorted(PROMPTS), required=True)
         d.add_argument("--pairs", required=True)
-        d.add_argument("--model", required=True, help="OpenAI model id of GPT-5.4")
+        d.add_argument("--model", default="gpt-5.4", help="OpenAI model id (default: gpt-5.4, the paper's judge)")
         d.add_argument("--dir", required=True, help="work folder of the Batch API rounds")
         d.add_argument("--label", required=True)
         d.add_argument("--out", required=True)
