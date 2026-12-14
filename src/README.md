@@ -176,6 +176,10 @@ documented at the top of the file:
 * only queries whose gold is in the top 100 are sent;
 * a reply that cannot be parsed, or that stops at the token limit, is retried once.
 
+OpenAI shut down `gpt-5-mini-2025-08-07` on December 11, 2026, after the paper's runs, so the script no longer
+runs with its default model. `--model MODEL_ID` sends the requests to another model; its results will differ
+from the paper's.
+
 **Authentication.** Set `OPENAI_API_KEY` in the environment. The official `openai` client reads it.
 The code never reads a key from a file, and never prints or stores it.
 
@@ -256,7 +260,7 @@ accept it.
 
 ```
 OPENAI_API_KEY=... python src/silver_filter/silver_filter.py run --move address|broaden|specify \
-    --pairs PAIRS.parquet --model GPT_5_4_MODEL_ID --dir WORKDIR --label NAME --out DIR \
+    --pairs PAIRS.parquet [--model gpt-5.4] --dir WORKDIR --label NAME --out DIR \
     [--per-file 1500] [--max-active 20] [--poll-seconds 300] [--max-hours 68]
 python src/silver_filter/silver_filter.py results ...   (same arguments; offline, from the downloaded files)
 ```
@@ -269,13 +273,11 @@ python src/silver_filter/silver_filter.py results ...   (same arguments; offline
   * `DIR/summary.json`.
 * A reply that cannot be parsed after the retry counts as a rejection and is counted.
 
-Notes and open questions:
-* The paper's silver set was built with GPT-5.4. The released prompts are byte-identical to the ones
-  used. This driver was not used for the paper's run, and it has not been run on GPT-5.4.
-* Pass the GPT-5.4 model id with `--model`.
-* The requests use JSON output (`json_object`), and the trailing `Input:\n{input_string}` of the two BROADEN
-  prompts is removed from the system message, since the input is the user message. Neither choice has been
-  checked against the requests of the paper's run.
+Notes:
+* The paper's silver set was built with GPT-5.4 (`gpt-5.4`, the default of `--model`), with the settings
+  above. The released prompts are the texts of the paper's requests. In those requests the two BROADEN
+  prompts also ended with an unfilled `Input:\n{input_string}` line; it is dropped here, so all moves use
+  the same format.
 * The paper's SPECIFY silver set judged a 10K sample of test pairs, stratified by marker. The code for
   that sampling is not included.
 
