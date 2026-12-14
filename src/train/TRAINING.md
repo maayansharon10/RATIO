@@ -49,6 +49,23 @@ python src/eval/4_evaluate_trained_on_test.py \
   --query_setup querySentence_prompt --format transductive
 ```
 
+Optional arguments:
+
+- `--split silver` evaluates on the silver test set. It reads the info table's `test_queries_silver_path` column, which step 2 does not write. `src/eval/add_silver_to_info_table.py` adds it: for each group it keeps the pairs that `src/silver_filter/silver_filter.py` accepted, saves them as the group's silver file, and writes `<info table>__with_silver.parquet.gz`. Groups without a silver path, such as `all`, are skipped. Results go to `final/eval/<model_status>/test_silver/`.
+
+  ```bash
+  python src/eval/add_silver_to_info_table.py --dataset-info-table INFO.parquet.gz \
+    --group Solving_problems_improvements_mitigation PAIRS ACCEPTED \
+    --group more_generally PAIRS ACCEPTED --group more_specific PAIRS ACCEPTED
+  ```
+
+  `PAIRS` is the file given to `silver_filter.py --pairs` (the group's test queries file, or a sample of its rows) and `ACCEPTED` its `accepted.parquet`.
+- `--model_status baseline` evaluates the config's `base_model_path`, the model before fine-tuning. Results go to `final/eval/baseline/<split>/`.
+- `--model_path PATH` evaluates another model, a local folder or a Hugging Face ID, in a sub-directory named after it.
+- `--single_retriever modernbert|mpnet|stella` evaluates a single retriever for all three moves (`maayans/<model>__ratio-all`, or `--model_path`). The queries and candidates are built from `querySentence` and `goldSentence` with the move instruction and prefixes of `config/move_instructions.json`, as in training, and `max_seq_length` is taken from `config/single_retriever.json`, capped at 512. `--model_name`, `--query_setup` and `--group_name` (`all`) need not be given. Only the three move groups are evaluated; results go to `models/<model>/.../all/final/eval/trained/<split>/maayans__<model>__ratio-all/`.
+
+Late-interaction models (`"model_type": "colbert"` in the model config, e.g. `GTE-ModernColBERT-v1`) are loaded with [PyLate](https://github.com/lightonai/pylate) and scored with MaxSim by `src/eval/colbert_ir_evaluator.py`. Their metrics keep the `cosine-*` column names; the CSV records the real scoring function in a `similarity_fn` column.
+
 ## DDP notes (short version)
 
 The in-code docstrings are the authoritative reference; headlines:

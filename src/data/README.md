@@ -27,10 +27,12 @@ ratio/
 │   │   ├── run_1_filter_sentences.sh     # SLURM job for Stage 1 (paper-run resources)
 │   │   └── run_2_create_datasets.sh      # SLURM job for Stage 2 (paper-run resources)
 │   ├── train/3_train_models_hpo_ddp.py   # Step 3: HPO + DDP training — see train/TRAINING.md
-│   ├── eval/4_evaluate_trained_on_test.py   # Step 4: test-set eval of a trained final model
+│   ├── eval/4_evaluate_trained_on_test.py   # Step 4: test / silver eval of a trained or baseline model
 │   ├── eval/eval_utils.py                # IR evaluator + eval-CSV helpers (steps 3-4)
+│   ├── eval/colbert_ir_evaluator.py      # MaxSim IR evaluator for late-interaction (ColBERT) models
+│   ├── eval/add_silver_to_info_table.py  # adds the silver test sets (test_queries_silver_path) to the info table
 │   └── utils.py                          # shared helpers
-├── requirements-train.txt                # training-only deps (pinned)
+├── requirements-train.txt                # deps for training, evaluation, reranking, silver filter
 └── src/data/s2orc_data/requirements.txt  # data-pipeline deps (Stages 0-2)
 ```
 
